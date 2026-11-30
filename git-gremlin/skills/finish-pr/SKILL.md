@@ -58,8 +58,9 @@ change permission modes or accept a permission prompt automatically to keep deli
    include outdated unresolved threads and actionable feedback in ordinary PR comments. Apply
    the shared review procedure's finding and repair criteria and the decision boundaries in
    [handle-review-comments](../handle-review-comments/SKILL.md) before editing PR feedback.
-   Repair relevant CI failures too. Run repository-required checks and tests that demonstrate
-   the repair. In a configured Moon workspace, use the available `moon-moth:verify`.
+   Repair confirmed blockers within that authority and relevant CI failures. Run repository-required
+   checks and tests that demonstrate the repair. In a configured Moon workspace, use the available
+   `moon-moth:verify`.
    Preserve the existing authority and stage only this delivery's paths.
 
    **REQUIRED SUB-SKILL:** Use `git-gremlin:commit` for verified scoped changes.
@@ -73,10 +74,15 @@ change permission modes or accept a permission prompt automatically to keep deli
 
    **REQUIRED SUB-SKILL:** Use `git-gremlin:handle-review-comments` when handling PR feedback.
 
-   Explain declined feedback before resolving its thread. An unresolved serious concern or
-   requested product decision stays open; do not classify it as a refusal just to clear the
-   gate. Never dismiss a review or invent approval. A review requesting changes remains a
-   blocker until the reviewer or authorized owner clears it through GitHub's normal process.
+   Supply the confirmed PR head and the disposition for each feedback item, with the published
+   commit for a fix, the reason for a decline or deferral, or the pending decision. Send new or
+   changed feedback back through this repair step before replying to it.
+
+   Explain declined or deferred feedback before resolving its thread. Keep unresolved serious
+   concerns and requested product decisions open. Once independent feedback is handled, report
+   any pending decision as `blocked` with the question that would unblock it. Never dismiss a
+   review or invent approval. A review requesting changes remains a blocker until the reviewer
+   or authorized owner clears it through GitHub's normal process.
 
 4. **Observe readiness.** Once native findings are addressed and local verification is current,
    mark an owned draft ready if authorized. For an open PR, read

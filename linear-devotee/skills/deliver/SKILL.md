@@ -152,9 +152,10 @@ Pause dependent work for a consequential question and include the exact question
 recommended choice when justified, and the stage its answer unlocks. When a supervisor or caller
 relies on progress reads, emit those details as ordinary assistant output before invoking a
 native question tool; its arguments may be absent from the supervisor's transcript. Continue
-independent work while the answer is pending. After three failed correction rounds for the same
-unresolved cause, return the concrete blocker. Pending external CI, approvals, or a merge queue
-remain `waiting` while the one bounded observer is active. If the observer expires/fails or
+independent work while the answer is pending. Follow Git Gremlin's shared review procedure for
+native and external review repairs. For other correction work, return the concrete blocker after
+three failed rounds for the same unresolved cause. Pending external CI, approvals, or a merge
+queue remain `waiting` while the one bounded observer is active. If the observer expires/fails or
 its native completion route is unavailable, return the exact manual resume action; do not
 silently promise a later automatic wake-up or start an unbounded retry loop. A waiting state
 never establishes completion.

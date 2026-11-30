@@ -44,12 +44,15 @@ a fix or a refusal below.
 
 A read-only or preview request (list, summarize, draft replies) mutates nothing. This authority
 never covers a force-push, a merge, marking the draft ready, or dismissing a review;
-`git-gremlin:finish-pr` owns that path. When `finish-pr` invokes this skill, its PR
-reconciliation replaces step 1 and its commit and push replace those of step 3; replies and
-resolutions still follow here. A thread awaiting the user's decision stays open: the grouped
-question becomes that caller's `blocked` decision.
+`git-gremlin:finish-pr` owns that path.
 
-## Workflow
+When invoked by `finish-pr`, use its confirmed PR head and recorded feedback dispositions
+for replies and thread resolution. Verify that they still match the current head and feedback.
+Reply to fixed, declined, and deferred items under the reply rules below. Keep items awaiting
+a decision open and return new or changed feedback to `finish-pr` for adjudication. All edits,
+checks, commits, and pushes belong to the caller in this mode.
+
+## Standalone workflow
 
 1. Resolve the PR — the one named, or the current branch's — with
    `gh pr view <pr> --json number,url,headRepository,headRepositoryOwner,headRefName,headRefOid`.
@@ -75,10 +78,8 @@ question becomes that caller's `blocked` decision.
    it equals `git rev-parse HEAD`. Only then reply on each fixed thread with what changed and
    the commit hash, and resolve it — under **Push before you answer**.
 
-4. Every other comment — wrong, or no longer applicable on the current head — goes through
-   **Answer what you refuse**. Feedback in a review body or ordinary PR comment has no thread:
-   after the push, answer all of it in one PR comment (`gh pr comment`) — fixed items with
-   their commit hash, declined items with their reason.
+4. Follow **Answer what you refuse** for declined feedback and **Answer feedback without a
+   thread** for review bodies and ordinary PR comments.
 5. Ask the set-aside comments, apply the answers through steps 3–4, then report.
 
 ```sh
@@ -108,11 +109,8 @@ mutation($id: ID!) { resolveReviewThread(input: { threadId: $id }) { thread { is
 
 **EVERY COMMENT THE AGENT DECLINES TO ACT ON GETS AN EXPLANATORY REPLY, THEN A RESOLUTION, IN THAT ORDER.**
 
-Excluded, invalid, out of scope, and won't-fix are one case, not four: the agent decided
-against the requested change, so the thread is owed a reason and a close. This is the
-default outcome of a refusal, not an extra step the user has to ask for. A thread whose
-change the agent did make is not a refusal — it is announced under the push law below and
-never through this one.
+Give each declined or deferred thread the reason for leaving the requested change out of this
+PR, then resolve it. For a change that was made, follow **Push before you answer**.
 
 | Excuse                                 | Reality                                                    |
 | -------------------------------------- | ---------------------------------------------------------- |
@@ -141,14 +139,20 @@ law, whatever the thread is labelled.
 Until the fix is on the remote, the announcing reply waits. If the push fails, no announcing
 reply goes out — report the failure and name the threads left unanswered.
 
+## Answer feedback without a thread
+
+Answer the processed feedback from review bodies and ordinary PR comments in one PR comment
+(`gh pr comment`). Include the published commit for each fix and the reason for each decline
+or deferral.
+
 ## Report
 
 ```text
 git-gremlin:handle-review-comments report
   PR:         <url>
   Fixed:      <n> — <thread or PR comment url → commit hash>, one per line
-  Declined:   <n> — <thread url → one-line reason>, one per line
-  Still open: <thread url → failure that kept it open>, or none
+  Declined:   <n> — <thread url → reason for declining or deferring>, one per line
+  Still open: <feedback url → pending decision, fresh feedback, or failed operation>, or none
 ```
 
 ## Hard rules
