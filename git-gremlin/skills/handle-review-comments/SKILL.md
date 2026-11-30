@@ -47,15 +47,16 @@ never covers a force-push, a merge, marking the draft ready, or dismissing a rev
 `git-gremlin:finish-pr` owns that path.
 
 When invoked by `finish-pr`, use its confirmed PR head and recorded feedback dispositions
-for replies and thread resolution. Load the current feedback, then read the live head with
-`gh pr view <pr> --json headRefOid` before posting replies or resolving threads. On a failed
+to perform only the replies and resolutions it supplies. Load current feedback, then read the
+live head with `gh pr view <pr> --json headRefOid` before replying or resolving threads. On a failed
 read, report the failure to `finish-pr` and leave replies and resolutions pending. If the OID
 differs, return the observed head to `finish-pr` for reconciliation before replying. On the
 same head, return new or changed feedback to `finish-pr` for adjudication. Reply to matching
 fixed, declined, and deferred items under the rules below.
 Keep items awaiting a decision open and return them to `finish-pr` for one grouped request.
-Report failed or uncertain reply and resolution attempts with the operation and feedback URL
-so `finish-pr` can reconcile them.
+Report failed or uncertain writes with the operation and all affected feedback URLs. For a
+reply, include the author, exact submitted body, and IDs of matching replies in the pre-write
+feedback read so `finish-pr` can distinguish a new reply from an older one.
 Edits, checks, commits, pushes, and decision requests belong to the caller in this mode.
 
 ## Standalone workflow

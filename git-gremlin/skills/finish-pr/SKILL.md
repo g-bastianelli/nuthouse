@@ -72,20 +72,25 @@ change permission modes or accept a permission prompt automatically to keep deli
    reply claiming a fix. On push failure, read back the remote before deciding what landed;
    stop retries until the failure is understood. Do not call `pr` to create another PR.
 
+   Before handing off feedback, reconcile recorded write attempts against the live PR. Reuse
+   observed resolutions and replies whose author and exact body match the attempt and whose ID
+   was absent from the pre-write read. Pass only writes that are still needed and have either
+   never been attempted or are confirmed to have failed without taking effect. Keep uncertain
+   writes out of the handoff, including on resume.
+
+   Supply the confirmed PR head, authorized reply or resolution actions, and each item's
+   disposition with the published fix commit, reason for declining or deferring, or pending
+   decision.
+
    **REQUIRED SUB-SKILL:** Use `git-gremlin:handle-review-comments` when handling PR feedback.
 
-   Supply the confirmed PR head and the disposition for each feedback item, with the published
-   commit for a fix, the reason for a decline or deferral, or the pending decision. If the PR head
-   changed during the handoff, return to reconciliation and review in steps 1–2. On the same head,
-   process new or changed feedback through step 3 before replying.
-
-   Complete the feedback handoff before checking readiness. After a failure or timeout, refresh
-   the live head and feedback and apply the routing above. Reuse matching visible replies and
-   observed resolutions. Retry a write only when the previous attempt is known to have failed
-   without taking effect. If an operation still cannot complete or a write's outcome remains
-   unknown, return `blocked` with the operation and affected feedback,
-   including replies to review bodies and ordinary PR comments. Keep unknown writes in the
-   existing review record for reconciliation on resume.
+   If the PR head changed during the handoff, return to reconciliation and review in steps 1–2.
+   On the same head, process new or changed feedback through step 3 before replying. After a
+   failure or timeout, refresh the live head and feedback and apply the reconciliation above
+   before another handoff. Finish required replies and resolutions before checking readiness.
+   If an operation still cannot complete or a write's outcome remains unknown, return `blocked`
+   with the operation and affected feedback, including replies to review bodies and ordinary PR
+   comments. Keep uncertain attempts in the existing review record for resume.
 
    Explain declined or deferred feedback before resolving its thread. Keep unresolved serious
    concerns and requested product decisions open. Once independent feedback is handled, group
@@ -157,7 +162,8 @@ it does not silently start another observer. Missing external approval is not a 
 the user to repeat merge authorization.
 
 When a caller owns a compaction ledger, add only the PR, latest observed head/base, the
-shared procedure's review record, check summary, current reason/question, and next action there. Otherwise create a disposable
+shared procedure's review record, uncertain feedback write attempts, check summary, current
+reason/question, and next action there. Otherwise create a disposable
 `.nuthouse/pr-<number>/progress.md` at the repository root only if continuity needs it, starting
 with `# ledger — PR: <URL>`. Before writing, confirm the path is untracked and ignored with
 `git check-ignore`; if needed, append `/.nuthouse/` to the local exclude file resolved by
