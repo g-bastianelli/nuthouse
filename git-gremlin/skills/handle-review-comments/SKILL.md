@@ -63,8 +63,10 @@ question becomes that caller's `blocked` decision.
 2. **Verify each comment before acting.** Read the code it targets at the current head. A
    comment is valid when its claim holds on that code. A
    reviewer's confidence, human or bot, is not evidence: a suggestion is applied because the
-   code proves it right, not because someone wrote it. Set the comments the user decides
-   (see **Authority**) aside for a single question.
+   code proves it right, not because someone wrote it. For a confirmed defect, assess the
+   simplest complete repair that follows the project's supported practices. Apply the decision
+   boundaries in **Authority** to that repair even if the review suggested a larger change.
+   Set the comments the user decides aside for a single question.
 3. Fix the valid comments and run the checks that demonstrate the fixes.
 
    **REQUIRED SUB-SKILL:** Use `git-gremlin:commit` with the fixed paths as explicit scope.

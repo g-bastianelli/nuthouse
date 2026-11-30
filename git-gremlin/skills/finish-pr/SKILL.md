@@ -55,9 +55,11 @@ change permission modes or accept a permission prompt automatically to keep deli
    - In Claude Code, read [native Claude Code review](../../shared/claude-review.md) before review.
 
 3. **Repair and verify.** Read all current review threads and review bodies with pagination;
-   include outdated unresolved threads and actionable feedback in ordinary PR comments. Fix
-   valid feedback, blocking native findings, and relevant CI failures. Run repository-required checks and tests that
-   demonstrate the repair. In a configured Moon workspace, use the available `moon-moth:verify`.
+   include outdated unresolved threads and actionable feedback in ordinary PR comments. Apply
+   the shared review procedure's finding and repair criteria and the decision boundaries in
+   [handle-review-comments](../handle-review-comments/SKILL.md) before editing PR feedback.
+   Repair relevant CI failures too. Run repository-required checks and tests that demonstrate
+   the repair. In a configured Moon workspace, use the available `moon-moth:verify`.
    Preserve the existing authority and stage only this delivery's paths.
 
    **REQUIRED SUB-SKILL:** Use `git-gremlin:commit` for verified scoped changes.
@@ -126,11 +128,12 @@ change permission modes or accept a permission prompt automatically to keep deli
 
 ## Waiting and recovery
 
-Keep moving while scoped repairs make observable progress. Native and external review rounds
-follow the shared stop rule; two consecutive CI repair passes that leave the same failure
-unchanged return `blocked` with the attempted fixes and the smallest decision needed. For external reviews, checks, approval, or queue progress, refresh after a
-relevant event; return `waiting` immediately with the exact PR, observed head/base, pending
-condition, and next observation needed. A standalone caller receives an explicit resume action.
+Continue native and external review repairs under the shared review procedure. Two consecutive
+CI repair passes that leave the same failure unchanged return `blocked` with the attempted
+fixes and the smallest decision needed. For external reviews, checks, approval, or queue progress,
+return `waiting` immediately with the exact PR, observed head/base, pending condition, and next
+observation needed. Refresh after a relevant event. A standalone caller receives an explicit
+resume action.
 An automatic delivery caller owns the single observer described in
 [references/wait-for-pr.md](references/wait-for-pr.md), its runtime completion, and resuming this
 same PR. Expiration or observation failure returns control with a concrete manual next action;
@@ -159,7 +162,7 @@ git-gremlin:finish-pr report
   PR:           <url>
   Head:         <latest observed head OID>
   Simplify:     <outcome or current evidence reused>
-  Review:       <runtime, actual reviewed head/base, coverage anchor, round count, expected external-review completion evidence, finding dispositions>
+  Review:       <runtime, actual reviewed head/base, coverage anchor, expected external-review completion evidence, finding dispositions>
   Verification: <local checks and current GitHub evidence>
   Merge:        <mergedAt + merge commit, queue/open state, or not requested>
   Pending:      <exact external condition; operation/request for an automatic caller, otherwise resume action>
