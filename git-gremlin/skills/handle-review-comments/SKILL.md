@@ -54,9 +54,16 @@ differs, return the observed head to `finish-pr` for reconciliation before reply
 same head, return new or changed feedback to `finish-pr` for adjudication. Reply to matching
 fixed, declined, and deferred items under the rules below.
 Keep items awaiting a decision open and return them to `finish-pr` for one grouped request.
-Report failed or uncertain writes with the operation and all affected feedback URLs. For a
-reply, include the author, exact submitted body, and IDs of matching replies in the pre-write
-feedback read so `finish-pr` can distinguish a new reply from an older one.
+
+Before each feedback write, record the operation and all covered feedback URLs in the caller's
+ledger. For a reply, include the posting account, exact body, and every existing comment ID on
+the target. Read all pages so older replies remain identifiable even if later edited. For a
+thread, follow its own comments cursor with `gh api graphql`. For a combined PR comment, use
+`gh api --paginate repos/<owner>/<repo>/issues/<number>/comments`. Recheck the live head after
+these reads. If the required read or ledger is unavailable, report it and leave the write
+pending. Update the record after readback with the confirmed result, including the published
+reply ID on success. Keep uncertain attempts pending for `finish-pr` to reconcile.
+
 Edits, checks, commits, pushes, and decision requests belong to the caller in this mode.
 
 ## Standalone workflow

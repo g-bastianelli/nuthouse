@@ -80,7 +80,8 @@ change permission modes or accept a permission prompt automatically to keep deli
 
    Supply the confirmed PR head, authorized reply or resolution actions, and each item's
    disposition with the published fix commit, reason for declining or deferring, or pending
-   decision.
+   decision. Give the handler the existing PR ledger for recording feedback writes. If none
+   exists, initialize the continuity ledger described below before the first write.
 
    **REQUIRED SUB-SKILL:** Use `git-gremlin:handle-review-comments` when handling PR feedback.
 
