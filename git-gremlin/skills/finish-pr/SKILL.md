@@ -55,9 +55,12 @@ change permission modes or accept a permission prompt automatically to keep deli
    - In Claude Code, read [native Claude Code review](../../shared/claude-review.md) before review.
 
 3. **Repair and verify.** Read all current review threads and review bodies with pagination;
-   include outdated unresolved threads and actionable feedback in ordinary PR comments. Fix
-   valid feedback, blocking native findings, and relevant CI failures. Run repository-required checks and tests that
-   demonstrate the repair. In a configured Moon workspace, use the available `moon-moth:verify`.
+   include outdated unresolved threads and actionable feedback in ordinary PR comments. Apply
+   the shared review procedure's finding and repair criteria and the decision boundaries in
+   [handle-review-comments](../handle-review-comments/SKILL.md) before editing PR feedback.
+   Repair confirmed blockers within that authority and relevant CI failures. Run repository-required
+   checks and tests that demonstrate the repair. In a configured Moon workspace, use the available
+   `moon-moth:verify`.
    Preserve the existing authority and stage only this delivery's paths.
 
    **REQUIRED SUB-SKILL:** Use `git-gremlin:commit` for verified scoped changes.
@@ -69,12 +72,32 @@ change permission modes or accept a permission prompt automatically to keep deli
    reply claiming a fix. On push failure, read back the remote before deciding what landed;
    stop retries until the failure is understood. Do not call `pr` to create another PR.
 
+   Before handing off feedback, reconcile recorded attempts against the live PR using
+   [references/feedback-writes.md](references/feedback-writes.md). Pass only writes that are
+   still needed and have either never been attempted or are confirmed to have failed without
+   taking effect. Keep uncertain writes out of the handoff, including on resume.
+
+   Supply the confirmed PR head, authorized reply or resolution actions, and each item's
+   disposition with the published fix commit, reason for declining or deferring, or pending
+   decision. Give the handler the existing PR ledger for recording feedback writes. If none
+   exists, initialize the continuity ledger described below before the first write.
+
    **REQUIRED SUB-SKILL:** Use `git-gremlin:handle-review-comments` when handling PR feedback.
 
-   Explain declined feedback before resolving its thread. An unresolved serious concern or
-   requested product decision stays open; do not classify it as a refusal just to clear the
-   gate. Never dismiss a review or invent approval. A review requesting changes remains a
-   blocker until the reviewer or authorized owner clears it through GitHub's normal process.
+   If the PR head changed during the handoff, return to reconciliation and review in steps 1–2.
+   On the same head, process new or changed feedback through step 3 before replying. After a
+   failure or timeout, refresh the live head and feedback and apply the reconciliation above
+   before another handoff. Finish required replies and resolutions before checking readiness.
+   If an operation still cannot complete or a write's outcome remains unknown, return `blocked`
+   with the operation and affected feedback, including replies to review bodies and ordinary PR
+   comments. Keep uncertain attempts in the existing review record for resume.
+
+   Explain declined or deferred feedback before resolving its thread. Keep unresolved serious
+   concerns and requested product decisions open. Once independent feedback is handled, group
+   the remaining decisions in one `blocked` result with each feedback URL, the decision needed,
+   and a recommendation. Never dismiss a review or invent approval. A review requesting changes
+   remains a blocker until the reviewer or authorized owner clears it through GitHub's normal
+   process.
 
 4. **Observe readiness.** Once native findings are addressed and local verification is current,
    mark an owned draft ready if authorized. For an open PR, read
@@ -126,11 +149,12 @@ change permission modes or accept a permission prompt automatically to keep deli
 
 ## Waiting and recovery
 
-Keep moving while scoped repairs make observable progress. Native and external review rounds
-follow the shared stop rule; two consecutive CI repair passes that leave the same failure
-unchanged return `blocked` with the attempted fixes and the smallest decision needed. For external reviews, checks, approval, or queue progress, refresh after a
-relevant event; return `waiting` immediately with the exact PR, observed head/base, pending
-condition, and next observation needed. A standalone caller receives an explicit resume action.
+Continue native and external review repairs under the shared review procedure. Two consecutive
+CI repair passes that leave the same failure unchanged return `blocked` with the attempted
+fixes and the smallest decision needed. For external reviews, checks, approval, or queue progress,
+return `waiting` immediately with the exact PR, observed head/base, pending condition, and next
+observation needed. Refresh after a relevant event. A standalone caller receives an explicit
+resume action.
 An automatic delivery caller owns the single observer described in
 [references/wait-for-pr.md](references/wait-for-pr.md), its runtime completion, and resuming this
 same PR. Expiration or observation failure returns control with a concrete manual next action;
@@ -138,7 +162,8 @@ it does not silently start another observer. Missing external approval is not a 
 the user to repeat merge authorization.
 
 When a caller owns a compaction ledger, add only the PR, latest observed head/base, the
-shared procedure's review record, check summary, current reason/question, and next action there. Otherwise create a disposable
+shared procedure's review record, uncertain feedback write attempts, check summary, current
+reason/question, and next action there. Otherwise create a disposable
 `.nuthouse/pr-<number>/progress.md` at the repository root only if continuity needs it, starting
 with `# ledger — PR: <URL>`. Before writing, confirm the path is untracked and ignored with
 `git check-ignore`; if needed, append `/.nuthouse/` to the local exclude file resolved by
@@ -159,9 +184,9 @@ git-gremlin:finish-pr report
   PR:           <url>
   Head:         <latest observed head OID>
   Simplify:     <outcome or current evidence reused>
-  Review:       <runtime, actual reviewed head/base, coverage anchor, round count, expected external-review completion evidence, finding dispositions>
+  Review:       <runtime, actual reviewed head/base, coverage anchor, expected external-review completion evidence, finding dispositions>
   Verification: <local checks and current GitHub evidence>
   Merge:        <mergedAt + merge commit, queue/open state, or not requested>
   Pending:      <exact external condition; operation/request for an automatic caller, otherwise resume action>
-  Next:         <specific observation/action, or one question with context>
+  Next:         <specific observation/action or one grouped decision request>
 ```

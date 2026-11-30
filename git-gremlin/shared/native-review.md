@@ -69,15 +69,17 @@ commits that landed meanwhile are not covered yet.
 
 ## Findings
 
-Check each finding against reachable code, intended behavior, and source Acceptance. A blocking
-finding is a reachable defect that this delivery introduces or makes reachable: wrong or unsafe
-behavior (including security, data loss, resource or performance regressions, and
-accessibility) or an Acceptance violation. Repair it. Style, naming, speculative design, and
-unrelated code are non-blocking: fold a trivial in-scope one into a repair commit the round
-already needs, otherwise record a technical reason or a follow-up. A round without blocking
-findings ends the loop, so its non-blocking findings become follow-ups rather than a new commit
-to review. Missing repair authority, contradictory requirements, or a consequential product
-decision returns the findings and one concrete blocker before publication or merge.
+Verify each finding on the current head against reachable code, intended behavior, and source
+Acceptance. Use a focused reproduction when reading the code leaves the claimed failure uncertain.
+A blocking finding is a reachable defect that this delivery introduces or makes reachable: wrong
+or unsafe behavior (including security, data loss, resource or performance regressions, and
+accessibility) or an Acceptance violation. Choose the simplest complete repair within scope.
+Reuse sound repository patterns and current APIs supported by the project's stack. Consult
+current maintainer guidance when the recommended approach is unclear. Judge the proposed change
+separately from the defect so a simpler repair can address a valid finding.
+Style, naming, speculative design, and unrelated code are non-blocking: fold a trivial in-scope
+one into a repair commit the round already needs, otherwise record a technical reason or a
+follow-up. End the loop once review is current and all blocking findings are resolved.
 
 After repairs, check each original blocking finding against the repaired code and run the
 repository-required checks and tests that demonstrate the correction; use `moon-moth:verify` in
@@ -86,20 +88,24 @@ a configured Moon workspace when available. Commit only the scoped repair paths 
 and review the repair commits as later commits. An unavailable or failed reviewer is a blocker;
 self-review and a custom reviewer agent do not substitute for the native result.
 
-## Stop rule
+## Continuation and blockers
 
-A round is one review, native or an external reviewer's feedback on the latest push, plus its
-repairs. Two consecutive rounds that each report a new blocking finding return `blocked` with
-the open findings and the smallest missing decision. A nondeterministic reviewer reports new
-findings on already-reviewed code each pass, so review/fix cycles do not converge on their own;
-this rule is what ends them. After the user decides, that decision dispositions the open
-finding, and only the resulting commits are reviewed.
+For native review and external feedback, continue fixing confirmed blocking findings while an
+authorized, scoped repair can make observable progress. The number of rounds never triggers a
+handoff. Recheck repeated reports against the current code and recorded repairs. If the defect
+is gone, record the evidence and move on. If it persists, use the failed attempt to choose a
+different repair backed by evidence and avoid repeating the same attempt.
+
+If an open blocker requires broader scope or authority, a consequential decision, or a missing
+prerequisite, finish any independent authorized repairs and return `blocked` with the remaining
+findings and the specific decision or action needed. Do the same when a confirmed defect
+persists and the available evidence offers no viable next repair. Resume from the recorded
+dispositions and review only uncovered commits when the review target permits it.
 
 ## Evidence
 
 Return the simplification outcome, runtime, actual last reviewed head and base, coverage anchor
-with any clean-merge evidence, source/scope, round count,
-findings and dispositions, and repair/check results to the caller, and keep them in the
-caller's existing ledger when one exists. Revalidate those notes against Git and current source
-on resume, then select full review, uncovered delta, or zero-delta reuse above. Do not create a
-separate state store. Review evidence grants no merge authority.
+with any clean-merge evidence, source/scope, findings and dispositions, and repair/check results
+to the caller. Keep them in the caller's existing ledger when one exists. Revalidate those notes
+against Git and current source on resume, then select full review, uncovered delta, or zero-delta
+reuse above. Do not create a separate state store. Review evidence grants no merge authority.

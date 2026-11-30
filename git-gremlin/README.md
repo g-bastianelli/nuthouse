@@ -49,9 +49,11 @@ session. PR publication reuses that completion. PR-only requests skip mutating c
 Both `pr` and `finish-pr` use native `codex review --base` or Claude Code's local `/code-review`
 and read their findings. Review is required before publication even without a spec or Linear
 issue. [`shared/native-review.md`](shared/native-review.md) owns the review target,
-blocking findings, and the stop rule. An implementation handoff corrects blocking defects; a PR-only request reports defects without acquiring repair authority. Text-only PR
-drafting stops at the proposal. Later reviews cover only uncovered delivery commits before push;
-a proven clean base integration advances coverage without being called a reviewed head.
+blocking findings, and when to continue or hand off. An implementation handoff keeps repairing
+verified, in-scope defects while a straightforward fix can make progress. A PR-only request
+reports defects and the required repair authority. Text-only PR drafting stops at the proposal.
+Later reviews cover only uncovered delivery commits before push. A proven clean base integration
+advances coverage without being called a reviewed head.
 `finish-pr` reuses current zero-delta pre-publication review evidence and
 checks GitHub directly through `gh`. A successful reviewer command is not a clean review.
 CI, outstanding change requests, unresolved threads, and branch protections retain
