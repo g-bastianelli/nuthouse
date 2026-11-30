@@ -8,13 +8,14 @@ older reply remains identifiable if its body changes.
 | Review thread            | Read that thread with `gh api graphql` and follow its `comments` cursor. | GraphQL comment `id` |
 | Combined reply on the PR | Read `gh api --paginate repos/<owner>/<repo>/issues/<number>/comments`.  | REST comment `id`    |
 
-Before a write, collect all existing reply IDs on the target if posting a reply, then confirm
-the live PR head with `gh pr view <pr> --json headRefOid`. If a required read fails or the head
-differs, report the problem before recording or sending an attempt.
+For a reply, collect every existing comment ID returned by the target's paginated read. Before
+any write, confirm the live PR head with `gh pr view <pr> --json headRefOid`. If a required read
+fails or the head differs, stop before recording an attempt. Leave the write unsent and return
+the failed read or the observed head to `finish-pr` for reconciliation.
 
 Immediately before sending the write, record the operation and all covered feedback URLs in
-the caller's ledger. For a reply include the posting account, exact body, and pre-write reply
-IDs. If recording fails, leave the write unsent. Mark a known no-send exit as unsent and
+the caller's ledger. For a reply include the posting account, exact body, and every pre-write
+comment ID. If recording fails, leave the write unsent. Mark a known no-send exit as unsent and
 update the attempt after readback with the confirmed result, including the published ID for
 a successful reply. Keep uncertain attempts in the ledger.
 
