@@ -55,18 +55,16 @@ same head, return new or changed feedback to `finish-pr` for adjudication. Reply
 fixed, declined, and deferred items under the rules below.
 Keep items awaiting a decision open and return them to `finish-pr` for one grouped request.
 
-Before each feedback write, record the operation and all covered feedback URLs in the caller's
-ledger. For a reply, include the posting account, exact body, and every existing comment ID on
-the target. Read all pages so older replies remain identifiable even if later edited. For a
-thread, follow its own comments cursor with `gh api graphql`. For a combined PR comment, use
-`gh api --paginate repos/<owner>/<repo>/issues/<number>/comments`. Recheck the live head after
-these reads. If the required read or ledger is unavailable, report it and leave the write
-pending. Update the record after readback with the confirmed result, including the published
-reply ID on success. Keep uncertain attempts pending for `finish-pr` to reconcile.
+For each supplied write, follow
+[the shared feedback-write procedure](../finish-pr/references/feedback-writes.md) for preflight,
+recording the attempt, and confirming its result. Report unavailable prerequisites and keep
+uncertain attempts for `finish-pr` to reconcile.
 
 Edits, checks, commits, pushes, and decision requests belong to the caller in this mode.
 
-## Standalone workflow
+## Workflow
+
+Use these steps for standalone requests.
 
 1. Resolve the PR — the one named, or the current branch's — with
    `gh pr view <pr> --json number,url,headRepository,headRepositoryOwner,headRefName,headRefOid`.

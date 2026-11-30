@@ -72,11 +72,10 @@ change permission modes or accept a permission prompt automatically to keep deli
    reply claiming a fix. On push failure, read back the remote before deciding what landed;
    stop retries until the failure is understood. Do not call `pr` to create another PR.
 
-   Before handing off feedback, reconcile recorded write attempts against the live PR. Reuse
-   observed resolutions and replies whose author and exact body match the attempt and whose ID
-   was absent from the pre-write read. Pass only writes that are still needed and have either
-   never been attempted or are confirmed to have failed without taking effect. Keep uncertain
-   writes out of the handoff, including on resume.
+   Before handing off feedback, reconcile recorded attempts against the live PR using
+   [references/feedback-writes.md](references/feedback-writes.md). Pass only writes that are
+   still needed and have either never been attempted or are confirmed to have failed without
+   taking effect. Keep uncertain writes out of the handoff, including on resume.
 
    Supply the confirmed PR head, authorized reply or resolution actions, and each item's
    disposition with the published fix commit, reason for declining or deferring, or pending
