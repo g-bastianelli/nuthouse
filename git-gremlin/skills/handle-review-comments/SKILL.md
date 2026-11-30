@@ -54,6 +54,8 @@ differs, return the observed head to `finish-pr` for reconciliation before reply
 same head, return new or changed feedback to `finish-pr` for adjudication. Reply to matching
 fixed, declined, and deferred items under the rules below.
 Keep items awaiting a decision open and return them to `finish-pr` for one grouped request.
+Report failed or uncertain reply and resolution attempts with the operation and feedback URL
+so `finish-pr` can reconcile them.
 Edits, checks, commits, pushes, and decision requests belong to the caller in this mode.
 
 ## Standalone workflow

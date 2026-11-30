@@ -79,11 +79,13 @@ change permission modes or accept a permission prompt automatically to keep deli
    changed during the handoff, return to reconciliation and review in steps 1–2. On the same head,
    process new or changed feedback through step 3 before replying.
 
-   Complete the feedback handoff before checking readiness. After a failed read, reply, or
-   resolution, refresh the live head and visible feedback. Retry only pending operations and
-   apply the head and feedback routing above. If an operation still cannot complete, return
-   `blocked` with the failed operation and affected feedback, including pending replies to
-   review bodies and ordinary PR comments.
+   Complete the feedback handoff before checking readiness. After a failure or timeout, refresh
+   the live head and feedback and apply the routing above. Reuse matching visible replies and
+   observed resolutions. Retry a write only when the previous attempt is known to have failed
+   without taking effect. If an operation still cannot complete or a write's outcome remains
+   unknown, return `blocked` with the operation and affected feedback,
+   including replies to review bodies and ordinary PR comments. Keep unknown writes in the
+   existing review record for reconciliation on resume.
 
    Explain declined or deferred feedback before resolving its thread. Keep unresolved serious
    concerns and requested product decisions open. Once independent feedback is handled, group
