@@ -75,14 +75,16 @@ change permission modes or accept a permission prompt automatically to keep deli
    **REQUIRED SUB-SKILL:** Use `git-gremlin:handle-review-comments` when handling PR feedback.
 
    Supply the confirmed PR head and the disposition for each feedback item, with the published
-   commit for a fix, the reason for a decline or deferral, or the pending decision. Send new or
-   changed feedback back through this repair step before replying to it.
+   commit for a fix, the reason for a decline or deferral, or the pending decision. If the PR head
+   changed during the handoff, return to reconciliation and review in steps 1–2. On the same head,
+   process new or changed feedback through step 3 before replying.
 
    Explain declined or deferred feedback before resolving its thread. Keep unresolved serious
-   concerns and requested product decisions open. Once independent feedback is handled, report
-   any pending decision as `blocked` with the question that would unblock it. Never dismiss a
-   review or invent approval. A review requesting changes remains a blocker until the reviewer
-   or authorized owner clears it through GitHub's normal process.
+   concerns and requested product decisions open. Once independent feedback is handled, group
+   the remaining decisions in one `blocked` result with each feedback URL, the decision needed,
+   and a recommendation. Never dismiss a review or invent approval. A review requesting changes
+   remains a blocker until the reviewer or authorized owner clears it through GitHub's normal
+   process.
 
 4. **Observe readiness.** Once native findings are addressed and local verification is current,
    mark an owned draft ready if authorized. For an open PR, read
@@ -172,5 +174,5 @@ git-gremlin:finish-pr report
   Verification: <local checks and current GitHub evidence>
   Merge:        <mergedAt + merge commit, queue/open state, or not requested>
   Pending:      <exact external condition; operation/request for an automatic caller, otherwise resume action>
-  Next:         <specific observation/action, or one question with context>
+  Next:         <specific observation/action or one grouped decision request>
 ```

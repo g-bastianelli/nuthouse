@@ -37,8 +37,8 @@ The user decides only these comments, and the agent judges which ones qualify:
 - **Priority call** — any other comment whose right answer depends on the user's priorities
   rather than on what the code shows.
 
-Settle every other comment alone. Ask the qualifying ones together, once, after the clear
-ones are handled: each with the thread URL, the one-line request, and the agent's
+On a standalone request, settle every other comment alone. Ask the qualifying ones together
+once the clear ones are handled, with each thread URL, the one-line request, and the agent's
 recommendation. Their threads stay untouched until the answer, which then routes each one to
 a fix or a refusal below.
 
@@ -47,10 +47,11 @@ never covers a force-push, a merge, marking the draft ready, or dismissing a rev
 `git-gremlin:finish-pr` owns that path.
 
 When invoked by `finish-pr`, use its confirmed PR head and recorded feedback dispositions
-for replies and thread resolution. Verify that they still match the current head and feedback.
-Reply to fixed, declined, and deferred items under the reply rules below. Keep items awaiting
-a decision open and return new or changed feedback to `finish-pr` for adjudication. All edits,
-checks, commits, and pushes belong to the caller in this mode.
+for replies and thread resolution. If the PR head has changed, return it to `finish-pr` for
+reconciliation before replying. On the same head, return new or changed feedback to `finish-pr`
+for adjudication. Reply to matching fixed, declined, and deferred items under the rules below.
+Keep items awaiting a decision open and return them to `finish-pr` for one grouped request.
+Edits, checks, commits, pushes, and decision requests belong to the caller in this mode.
 
 ## Standalone workflow
 
