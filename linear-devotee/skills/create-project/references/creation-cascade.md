@@ -72,7 +72,9 @@ Run `node ${PLUGIN_ROOT}/scripts/project-graph.mjs validate-envelope <file>` and
 envelope. Render every complete field and the returned payload hash in `preview.md`; do not maintain
 a friendly summary that can diverge from the payload. Include source/register paths and any proposed
 source-link update.
-Use milestone names and issue titles as preview headings and retain their exact reference fields.
+Use milestone names and issue titles as preview headings, escaping Markdown syntax so the text
+stays readable. Also display each exact name or title from the envelope as literal text alongside
+its reference fields so approval covers the value sent to Linear.
 In chat, link the complete preview for approval and describe what the milestones deliver, which
 work depends on other work, and any consequential decisions. Include entity counts. Do not repeat
 every issue body in chat unless requested. The linked artifact must be readable and contain the
