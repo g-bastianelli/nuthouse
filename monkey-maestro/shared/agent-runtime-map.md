@@ -30,7 +30,7 @@ route the active runtime supports:
 
 | Logical id                     | Claude Code                    | Codex                           | Tier                | Needs | Limits                                                                                                     |
 | ------------------------------ | ------------------------------ | ------------------------------- | ------------------- | ----- | ---------------------------------------------------------------------------------------------------------- |
-| `monkey-maestro:linear-reader` | `monkey-maestro:linear-reader` | `monkey_maestro__linear_reader` | fast (`flash_lite`) | mcp   | ≤12 turns; MCP only `Linear:get_project`, `Linear:list_comments`, `Linear:list_issues`, `Linear:get_issue` |
+| `monkey-maestro:linear-reader` | `monkey-maestro:linear-reader` | `monkey_maestro__linear_reader` | fast (`flash_lite`) | mcp   | ≤12 turns; MCP only `linear:get_project`, `linear:list_comments`, `linear:list_issues`, `linear:get_issue` |
 
 On every route, pass only the input contract required by the delegated task and restate the
 agent's required output format in the delegation prompt.

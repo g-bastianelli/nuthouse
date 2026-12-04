@@ -19,7 +19,8 @@ Create one canonical `<plugin>/agents/<agent>.md` and derive the Codex port from
    - parent plugin and kebab-case functional role name;
    - routing description and read-only/write-capable boundary;
    - model/effort when inheritance is unsuitable;
-   - minimal explicit tools allowlist;
+   - minimal explicit tools allowlist; grant each Linear MCP tool under both install names,
+     `mcp__claude_ai_Linear__<tool>` and `mcp__linear__<tool>` (an unresolved name is skipped);
    - compact structured input and deterministic output;
    - optional shared contract and turn/memory constraints.
 3. Reject vague or persona-only names (`agent`, `helper`, `worker`, `seer`, `oracle`) and a name

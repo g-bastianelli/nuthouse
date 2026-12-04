@@ -10,8 +10,11 @@ tools:
   - Glob
   - Bash
   - mcp__claude_ai_Linear__list_projects
+  - mcp__linear__list_projects
   - mcp__claude_ai_Linear__list_teams
+  - mcp__linear__list_teams
   - mcp__claude_ai_Linear__list_issue_labels
+  - mcp__linear__list_issue_labels
 ---
 
 Produce a complete proposal another engineer can assess and implement. Stay read-only and

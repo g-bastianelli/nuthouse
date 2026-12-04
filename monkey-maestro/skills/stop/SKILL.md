@@ -3,7 +3,7 @@ name: stop
 description: Stop future project dispatch and recovery by recording active:false. Existing issue workers retain their authorized scope and keep running.
 argument-hint: "<linear-project-id>"
 effort: high
-allowed-tools: Read, Bash(node:*), Agent, mcp__claude_ai_Linear__save_comment
+allowed-tools: Read, Bash(node:*), Agent, mcp__claude_ai_Linear__save_comment, mcp__linear__save_comment
 ---
 
 # stop

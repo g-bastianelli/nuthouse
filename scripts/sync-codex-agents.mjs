@@ -66,12 +66,14 @@ export function agentNeeds(agent) {
 // them, and Antigravity's MCP switch grants every MCP tool.
 export function agentLimits(agent) {
   // Keep the server: another server's tool of the same name stays outside the list.
-  const mcp = agent.tools
+  const tools = agent.tools
     .filter((tool) => tool.startsWith("mcp__"))
     .map((tool) => {
       const [server, ...name] = tool.slice("mcp__".length).split("__");
       return `\`${server.replace(/^claude_ai_/, "")}:${name.join("__") || "*"}\``;
     });
+  // One server installed under two names (claude.ai `Linear`, Paradev `linear`) is listed once.
+  const mcp = [...new Map(tools.map((tool) => [tool.toLowerCase(), tool])).values()];
   return [
     agent.maxTurns ? `≤${agent.maxTurns} turns` : null,
     agent.skills.length > 0

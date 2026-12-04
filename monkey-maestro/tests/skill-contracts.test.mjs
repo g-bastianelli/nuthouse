@@ -40,6 +40,12 @@ test("Linear retrieval agents have only read capabilities", () => {
     expect(tools).not.toBeNull();
     const names = [...tools[1].matchAll(/^\s*-\s*(.+)$/gm)].map((entry) => entry[1]);
     expect(names.length).toBeGreaterThan(0);
-    expect(names.every((name) => /^mcp__claude_ai_Linear__(get|list)_/.test(name))).toBe(true);
+    expect(names.every((name) => /^mcp__(claude_ai_Linear|linear)__(get|list)_/.test(name))).toBe(
+      true,
+    );
+    // Each read is granted under both install names (claude.ai connector, Paradev).
+    const reads = (prefix) =>
+      names.filter((name) => name.startsWith(prefix)).map((name) => name.slice(prefix.length));
+    expect(reads("mcp__linear__")).toEqual(reads("mcp__claude_ai_Linear__"));
   }
 });

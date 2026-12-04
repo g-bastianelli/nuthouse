@@ -10,8 +10,11 @@ tools:
   - Glob
   - Bash
   - mcp__claude_ai_Linear__get_project
+  - mcp__linear__get_project
   - mcp__claude_ai_Linear__list_issues
+  - mcp__linear__list_issues
   - mcp__claude_ai_Linear__list_milestones
+  - mcp__linear__list_milestones
 ---
 
 Draft a milestone that expresses a useful delivery boundary. Stay read-only and neutral. Read

@@ -183,6 +183,9 @@ describe("Codex agent parity", () => {
     expect(agentLimits(agent({ tools: ["mcp__claude_ai_Linear__get__thing"] }))).toBe(
       "MCP only `Linear:get__thing`",
     );
+    expect(
+      agentLimits(agent({ tools: ["mcp__claude_ai_Linear__get_issue", "mcp__linear__get_issue"] })),
+    ).toBe("MCP only `linear:get_issue`");
     expect(agentLimits(agent({ tools: ["mcp__srv"] }))).toBe("MCP only `srv:*`");
     expect(agentLimits(agent({}))).toBe("");
     expect(

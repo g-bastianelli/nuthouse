@@ -9,10 +9,15 @@ tools:
   - Read
   - Bash
   - mcp__claude_ai_Linear__list_projects
+  - mcp__linear__list_projects
   - mcp__claude_ai_Linear__get_project
+  - mcp__linear__get_project
   - mcp__claude_ai_Linear__list_milestones
+  - mcp__linear__list_milestones
   - mcp__claude_ai_Linear__list_issues
+  - mcp__linear__list_issues
   - mcp__claude_ai_Linear__get_issue
+  - mcp__linear__get_issue
 ---
 
 You are the project-graph-loader — a read-only Linear snapshot scout for the

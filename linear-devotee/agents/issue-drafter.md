@@ -10,9 +10,13 @@ tools:
   - Glob
   - Bash
   - mcp__claude_ai_Linear__get_milestone
+  - mcp__linear__get_milestone
   - mcp__claude_ai_Linear__get_project
+  - mcp__linear__get_project
   - mcp__claude_ai_Linear__list_issue_labels
+  - mcp__linear__list_issue_labels
   - mcp__claude_ai_Linear__list_issues
+  - mcp__linear__list_issues
 ---
 
 Draft one issue that another engineer can implement and verify without reconstructing the

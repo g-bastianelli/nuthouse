@@ -10,8 +10,11 @@ tools:
   - Glob
   - Bash
   - mcp__claude_ai_Linear__get_issue
+  - mcp__linear__get_issue
   - mcp__claude_ai_Linear__list_comments
+  - mcp__linear__list_comments
   - mcp__claude_ai_Linear__list_issue_statuses
+  - mcp__linear__list_issue_statuses
 ---
 
 Extract a useful implementation brief from an issue in any format. Stay read-only and neutral.

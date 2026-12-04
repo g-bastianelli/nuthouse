@@ -3,7 +3,7 @@ name: orchestrate
 description: Supervise an authorized Linear project through issue delivery, native review, and protected merge. Uses one Superset workspace per issue and refills capacity from fresh Linear state when workers notify the loaded supervisor session.
 argument-hint: "<linear-project-id>"
 effort: high
-allowed-tools: Read, Write, Edit, Bash(node:*), Bash(sleep:*), Bash(git rev-parse:*), Bash(git check-ignore:*), Bash(superset tasks get:*), Bash(superset tasks list:*), Bash(superset workspaces list:*), Bash(superset workspaces get:*), Bash(superset workspaces create:*), Bash(superset workspaces update:*), Bash(superset agents create:*), Bash(superset agents read:*), Bash(superset terminals list:*), Bash(superset terminals read:*), Bash(superset terminals send:*), Agent, mcp__claude_ai_Linear__get_issue, mcp__claude_ai_Linear__list_issue_statuses, mcp__claude_ai_Linear__save_issue
+allowed-tools: Read, Write, Edit, Bash(node:*), Bash(sleep:*), Bash(git rev-parse:*), Bash(git check-ignore:*), Bash(superset tasks get:*), Bash(superset tasks list:*), Bash(superset workspaces list:*), Bash(superset workspaces get:*), Bash(superset workspaces create:*), Bash(superset workspaces update:*), Bash(superset agents create:*), Bash(superset agents read:*), Bash(superset terminals list:*), Bash(superset terminals read:*), Bash(superset terminals send:*), Agent, mcp__claude_ai_Linear__get_issue, mcp__linear__get_issue, mcp__claude_ai_Linear__list_issue_statuses, mcp__linear__list_issue_statuses, mcp__claude_ai_Linear__save_issue, mcp__linear__save_issue
 ---
 
 # orchestrate
