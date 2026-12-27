@@ -28,7 +28,9 @@ Use these checks after the mechanical gates. A criterion applies only to its art
 ## Agents
 
 - Frontmatter has `name`, a routing-quality `description`, and a non-empty explicit `tools`
-  allowlist.
+  allowlist. An agent that reads Linear instead carries a `disallowedTools` denylist, and its
+  plugin's `hooks/hooks.json` wires the `read-only-agents.mjs` guard (`_adr/0011`). No agent or
+  skill names a Linear MCP server or tool in its frontmatter.
 - Names describe a functional role rather than plugin lore. Agent output stays neutral; the
   calling skill owns persona voice.
 - Input and output contracts are explicit. Missing evidence remains `_unclear_`; a read-only

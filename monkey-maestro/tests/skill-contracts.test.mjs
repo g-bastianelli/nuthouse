@@ -31,15 +31,3 @@ test("both runtimes discover the same canonical skills and resolvable shared con
     }
   }
 });
-
-test("Linear retrieval agents have only read capabilities", () => {
-  for (const entry of fs.readdirSync(path.join(PLUGIN_ROOT, "agents"), { withFileTypes: true })) {
-    if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
-    const document = read(`agents/${entry.name}`);
-    const tools = frontmatter(document).match(/(?:^|\n)tools:\n([\s\S]*?)(?=\n\S|$)/);
-    expect(tools).not.toBeNull();
-    const names = [...tools[1].matchAll(/^\s*-\s*(.+)$/gm)].map((entry) => entry[1]);
-    expect(names.length).toBeGreaterThan(0);
-    expect(names.every((name) => /^mcp__claude_ai_Linear__(get|list)_/.test(name))).toBe(true);
-  }
-});

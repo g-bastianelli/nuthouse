@@ -1,6 +1,6 @@
 ---
 name: scaffold-agent
-description: Scaffold a dedicated functional subagent for an existing nuthouse plugin. Use when a recurring task needs isolated context, an explicit tool allowlist, and a strict input/output contract.
+description: Scaffold a dedicated functional subagent for an existing nuthouse plugin. Use when a recurring task needs isolated context, an explicit tool boundary, and a strict input/output contract.
 model: haiku
 ---
 
@@ -19,7 +19,8 @@ Create one canonical `<plugin>/agents/<agent>.md` and derive the Codex port from
    - parent plugin and kebab-case functional role name;
    - routing description and read-only/write-capable boundary;
    - model/effort when inheritance is unsuitable;
-   - minimal explicit tools allowlist;
+   - minimal explicit tools allowlist, or for an agent that reads Linear the `disallowedTools`
+     denylist and `read-only-agents.mjs` hook described in `_adr/0011`;
    - compact structured input and deterministic output;
    - optional shared contract and turn/memory constraints.
 3. Reject vague or persona-only names (`agent`, `helper`, `worker`, `seer`, `oracle`) and a name
@@ -45,7 +46,7 @@ scaffold-agent
   Plugin:       <plugin>
   Agent:        <plugin>:<agent>
   Boundary:     read-only | write-capable
-  Tools:        <allowlist>
+  Tools:        <allowed or denied tools>
   Input/output: <contract summary>
   Canonical:    <plugin>/agents/<agent>.md
   Codex port:   .codex/agents/<generated-name>.toml
@@ -53,5 +54,5 @@ scaffold-agent
 ```
 
 Never commit, push, rebase, overwrite an existing agent without explicit authorization, leave an
-empty tool allowlist, add decorative voice, invent missing evidence, or edit generated Codex TOML
-by hand. Personal installation remains a separate user-requested action.
+agent without a `tools` or `disallowedTools` list, add decorative voice, invent missing evidence,
+or edit generated Codex TOML by hand. Personal installation remains a separate user-requested action.

@@ -9,7 +9,7 @@ This is the Codex port of logical agent `monkey-maestro:linear-reader`.
 Select this custom agent whenever a skill delegates to `monkey-maestro:linear-reader`.
 Canonical source: `monkey-maestro/agents/linear-reader.md`.
 Stop after at most 12 agentic turns and return the best evidence available.
-Use only the closest available Codex equivalents of these Claude capabilities: mcp__claude_ai_Linear__get_project, mcp__claude_ai_Linear__list_comments, mcp__claude_ai_Linear__list_issues, mcp__claude_ai_Linear__get_issue.
+Never use the Codex equivalents of these Claude capabilities: Read, Glob, Grep, Write, Edit, NotebookEdit, Bash, Monitor, Agent, Skill, Artifact, WebFetch, WebSearch.
 Inherit the parent session's sandbox and approval policy; these instructions do not grant capabilities or create a separate read-only sandbox.
 Translate Claude-specific tool names to the equivalent Codex tool or connector; preserve every approval and mutation gate.
 
@@ -107,7 +107,9 @@ omit titles. Only requested `selected` issues include branch names and descripti
 
 ## Hard rules
 
-- Read-only: never mutate Linear or call Superset, GitHub, shell, or filesystem tools.
+- Read-only: use only the connected Linear server's read tools. Discover their names and
+  schemas; both vary by install. When several Linear servers are connected, use the one
+  that resolves the requested id; if more than one does, return it as unknown.
 - Retrieval only: never calculate readiness, capacity, selection, or runtime action.
 - Copy blocker ids only from each issue's current `relations.blockedBy` response.
 - Selected detail scope is exactly the requested issues plus their current direct blocker union.

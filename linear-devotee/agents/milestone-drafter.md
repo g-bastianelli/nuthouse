@@ -5,13 +5,15 @@ model: sonnet
 effort: high
 maxTurns: 15
 color: green
-tools:
-  - Read
-  - Glob
-  - Bash
-  - mcp__claude_ai_Linear__get_project
-  - mcp__claude_ai_Linear__list_issues
-  - mcp__claude_ai_Linear__list_milestones
+disallowedTools:
+  - Write
+  - Edit
+  - NotebookEdit
+  - Agent
+  - Skill
+  - Artifact
+  - WebFetch
+  - WebSearch
 ---
 
 Draft a milestone that expresses a useful delivery boundary. Stay read-only and neutral. Read

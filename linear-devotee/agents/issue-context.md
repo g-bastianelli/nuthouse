@@ -5,13 +5,15 @@ model: haiku
 effort: low
 maxTurns: 10
 color: cyan
-tools:
-  - Read
-  - Glob
-  - Bash
-  - mcp__claude_ai_Linear__get_issue
-  - mcp__claude_ai_Linear__list_comments
-  - mcp__claude_ai_Linear__list_issue_statuses
+disallowedTools:
+  - Write
+  - Edit
+  - NotebookEdit
+  - Agent
+  - Skill
+  - Artifact
+  - WebFetch
+  - WebSearch
 ---
 
 Extract a useful implementation brief from an issue in any format. Stay read-only and neutral.

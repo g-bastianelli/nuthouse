@@ -9,7 +9,7 @@ This is the Codex port of logical agent `linear-devotee:issue-drafter`.
 Select this custom agent whenever a skill delegates to `linear-devotee:issue-drafter`.
 Canonical source: `linear-devotee/agents/issue-drafter.md`.
 Stop after at most 15 agentic turns and return the best evidence available.
-Use only the closest available Codex equivalents of these Claude capabilities: Read, Glob, Bash, mcp__claude_ai_Linear__get_milestone, mcp__claude_ai_Linear__get_project, mcp__claude_ai_Linear__list_issue_labels, mcp__claude_ai_Linear__list_issues.
+Never use the Codex equivalents of these Claude capabilities: Write, Edit, NotebookEdit, Agent, Skill, Artifact, WebFetch, WebSearch.
 Inherit the parent session's sandbox and approval policy; these instructions do not grant capabilities or create a separate read-only sandbox.
 Translate Claude-specific tool names to the equivalent Codex tool or connector; preserve every approval and mutation gate.
 

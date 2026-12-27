@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "prepare": "lefthook install",
-    "build:runtime": "cp _shared/runtime/src/claude.mjs linear-devotee/claudecode/lib/runtime.mjs && for p in linear-devotee moon-moth subroutine; do cp _shared/runtime/src/antigravity-hook.mjs $p/claudecode/hooks/antigravity-hook.mjs; done",
-    "check:runtime": "diff -q _shared/runtime/src/claude.mjs linear-devotee/claudecode/lib/runtime.mjs && for p in linear-devotee moon-moth subroutine; do diff -q _shared/runtime/src/antigravity-hook.mjs $p/claudecode/hooks/antigravity-hook.mjs || exit 1; done",
+    "build:runtime": "cp _shared/runtime/src/claude.mjs linear-devotee/claudecode/lib/runtime.mjs && for p in linear-devotee moon-moth subroutine; do cp _shared/runtime/src/antigravity-hook.mjs $p/claudecode/hooks/antigravity-hook.mjs; done && for p in linear-devotee monkey-maestro; do cp _shared/runtime/src/read-only-agents.mjs $p/claudecode/hooks/read-only-agents.mjs; done",
+    "check:runtime": "diff -q _shared/runtime/src/claude.mjs linear-devotee/claudecode/lib/runtime.mjs && for p in linear-devotee moon-moth subroutine; do diff -q _shared/runtime/src/antigravity-hook.mjs $p/claudecode/hooks/antigravity-hook.mjs || exit 1; done && for p in linear-devotee monkey-maestro; do diff -q _shared/runtime/src/read-only-agents.mjs $p/claudecode/hooks/read-only-agents.mjs || exit 1; done",
     "lint": "oxlint .",
     "fmt": "oxfmt .",
     "fmt:check": "oxfmt --check .",

@@ -5,13 +5,15 @@ model: opus
 effort: max
 maxTurns: 15
 color: purple
-tools:
-  - Read
-  - Glob
-  - Bash
-  - mcp__claude_ai_Linear__list_projects
-  - mcp__claude_ai_Linear__list_teams
-  - mcp__claude_ai_Linear__list_issue_labels
+disallowedTools:
+  - Write
+  - Edit
+  - NotebookEdit
+  - Agent
+  - Skill
+  - Artifact
+  - WebFetch
+  - WebSearch
 ---
 
 Produce a complete proposal another engineer can assess and implement. Stay read-only and

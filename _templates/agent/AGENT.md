@@ -1,5 +1,5 @@
 <!-- template-meta
-required_frontmatter: [name, description, tools]
+required_frontmatter: [name, description, tools or disallowedTools]
 optional_frontmatter: [model, effort, skills, memory, maxTurns, color, disallowedTools]
 required_sections: []
 variables: [agent, description, tools]
@@ -24,7 +24,7 @@ tools:
 
 # color: cyan # UI identification — red/blue/green/yellow/purple/orange/pink/cyan
 
-# disallowedTools: [Write, Edit] # remove tools from the inherited or specified list
+# disallowedTools: # block list, one `  - ToolName` per line; removes tools from the inherited or specified list
 
 ---
 

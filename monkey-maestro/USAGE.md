@@ -50,6 +50,12 @@ checks actual receipt; a local probe, command-terminal creation, or `queued` res
 does not establish cross-machine delivery. A failed route blocks automatic dispatch with
 an exact preparation or manual recovery action.
 
+### Linear permissions
+
+To run unattended outside bypass mode on Claude Code, allow the Linear tools listed in
+[Linear Devotee](../linear-devotee/README.md#linear-permissions), plus the comment tool that
+records controls: `mcp__linear__PostComment` with Paradev's Linear.
+
 ## Start a project
 
 Send a request like this in your Codex or Claude Code conversation:

@@ -20,6 +20,17 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(mcp__.*|.*McpResource.*|.*Plugin|Artifact.*|Cron.*|EnterWorktree|PushNotification|RemoteTrigger|SendMessage|ShareOnboardingGuide|Skill|Workflow)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT:-$CLAUDE_PLUGIN_ROOT}/claudecode/hooks/read-only-agents.mjs\" linear-devotee"
+          }
+        ]
+      }
     ]
   }
 }

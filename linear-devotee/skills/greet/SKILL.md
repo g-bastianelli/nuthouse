@@ -3,7 +3,7 @@ name: greet
 description: Load a sourced Linear issue brief at fresh session start, move authorized delivery to started, and hand it to planning. Never retriggers after resume/compaction or implements.
 argument-hint: "[issue-id] [--fresh]"
 model: haiku
-allowed-tools: Read, Glob, Bash, Write, Agent, ToolSearch, mcp__claude_ai_Linear__list_issue_statuses, mcp__claude_ai_Linear__save_issue
+allowed-tools: Read, Glob, Bash, Write, Agent, ToolSearch
 ---
 
 # linear-devotee:greet

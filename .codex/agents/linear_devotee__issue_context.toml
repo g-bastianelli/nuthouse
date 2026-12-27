@@ -9,7 +9,7 @@ This is the Codex port of logical agent `linear-devotee:issue-context`.
 Select this custom agent whenever a skill delegates to `linear-devotee:issue-context`.
 Canonical source: `linear-devotee/agents/issue-context.md`.
 Stop after at most 10 agentic turns and return the best evidence available.
-Use only the closest available Codex equivalents of these Claude capabilities: Read, Glob, Bash, mcp__claude_ai_Linear__get_issue, mcp__claude_ai_Linear__list_comments, mcp__claude_ai_Linear__list_issue_statuses.
+Never use the Codex equivalents of these Claude capabilities: Write, Edit, NotebookEdit, Agent, Skill, Artifact, WebFetch, WebSearch.
 Inherit the parent session's sandbox and approval policy; these instructions do not grant capabilities or create a separate read-only sandbox.
 Translate Claude-specific tool names to the equivalent Codex tool or connector; preserve every approval and mutation gate.
 
