@@ -30,14 +30,13 @@ const TOOL_NEEDS = new Map([
   ["Glob", "read"],
   ["Grep", "read"],
   ["Bash", "shell"],
+  ["Monitor", "shell"],
   ["Write", "write"],
   ["Edit", "write"],
-  ["MultiEdit", "write"],
   ["NotebookEdit", "write"],
   ["WebFetch", "web"],
   ["WebSearch", "web"],
   ["Agent", "agents"],
-  ["Task", "agents"],
 ]);
 const NEED_ORDER = ["read", "shell", "write", "mcp", "web", "agents"];
 
@@ -49,16 +48,19 @@ export function agentTier(agent) {
 }
 
 export function agentNeeds(agent) {
-  // An omitted Claude allowlist inherits every tool.
-  if (agent.tools.length === 0) return ["all"];
-  const needs = new Set(
-    agent.tools.map((tool) => {
-      if (tool.startsWith("mcp__")) return "mcp";
-      const need = TOOL_NEEDS.get(tool);
-      if (!need) throw new Error(`${agent.sourcePath}: no capability mapping for tool ${tool}`);
-      return need;
-    }),
-  );
+  const needOf = (tool) => {
+    if (tool.startsWith("mcp__")) return "mcp";
+    const need = TOOL_NEEDS.get(tool);
+    if (!need) throw new Error(`${agent.sourcePath}: no capability mapping for tool ${tool}`);
+    return need;
+  };
+  // Mapping the denied names too catches a typo that Claude Code would silently ignore.
+  const denied = new Set(agent.disallowedTools);
+  denied.forEach(needOf);
+  if (agent.tools.length === 0 && denied.size === 0) return ["all"];
+  // An omitted Claude allowlist inherits every tool except the denied ones.
+  const granted = agent.tools.length > 0 ? agent.tools : [...TOOL_NEEDS.keys(), "mcp__*"];
+  const needs = new Set(granted.filter((tool) => !denied.has(tool)).map(needOf));
   return NEED_ORDER.filter((need) => needs.has(need));
 }
 
@@ -66,14 +68,12 @@ export function agentNeeds(agent) {
 // them, and Antigravity's MCP switch grants every MCP tool.
 export function agentLimits(agent) {
   // Keep the server: another server's tool of the same name stays outside the list.
-  const tools = agent.tools
+  const mcp = agent.tools
     .filter((tool) => tool.startsWith("mcp__"))
     .map((tool) => {
       const [server, ...name] = tool.slice("mcp__".length).split("__");
       return `\`${server.replace(/^claude_ai_/, "")}:${name.join("__") || "*"}\``;
     });
-  // One server installed under two names (claude.ai `Linear`, Paradev `linear`) is listed once.
-  const mcp = [...new Map(tools.map((tool) => [tool.toLowerCase(), tool])).values()];
   return [
     agent.maxTurns ? `≤${agent.maxTurns} turns` : null,
     agent.skills.length > 0
@@ -137,6 +137,9 @@ function parseClaudeAgent(source, sourcePath, plugin) {
   // An unparsed allowlist would silently widen to every tool on the prompt-defined route.
   if (/^tools:/m.test(frontmatter) && tools.length === 0)
     throw new Error(`${sourcePath}: tools must be a block list of "  - <Tool>" lines`);
+  const disallowedTools = parseBlockList(frontmatter, "disallowedTools");
+  if (/^disallowedTools:/m.test(frontmatter) && disallowedTools.length === 0)
+    throw new Error(`${sourcePath}: disallowedTools must be a block list of "  - <Tool>" lines`);
   const inlineSkills = parseInlineList(frontmatter, "skills");
   const skills = inlineSkills.length > 0 ? inlineSkills : parseBlockList(frontmatter, "skills");
   if (
@@ -149,6 +152,7 @@ function parseClaudeAgent(source, sourcePath, plugin) {
   return {
     body: rawBody.trim(),
     description,
+    disallowedTools,
     effort: parseScalar(frontmatter, "effort"),
     maxTurns: parseScalar(frontmatter, "maxTurns"),
     model: parseScalar(frontmatter, "model"),
@@ -196,6 +200,9 @@ function renderAgent(agent, { marker, name, description }) {
       : null,
     agent.tools.length > 0
       ? `Use only the closest available Codex equivalents of these Claude capabilities: ${agent.tools.join(", ")}.`
+      : null,
+    agent.disallowedTools.length > 0
+      ? `Never use the Codex equivalents of these Claude capabilities: ${agent.disallowedTools.join(", ")}.`
       : null,
     "Inherit the parent session's sandbox and approval policy; these instructions do not grant capabilities or create a separate read-only sandbox.",
     "Translate Claude-specific tool names to the equivalent Codex tool or connector; preserve every approval and mutation gate.",
@@ -316,10 +323,10 @@ route the active runtime supports:
    defines it once per conversation and reuses it for every invocation:
    - name: the Codex column's name;
    - system prompt: the **Limits** cell as opening instructions (stop within the turn cap,
-     read and follow each preloaded skill first, call no MCP tool outside the list; an MCP
-     tool reads \`Server:tool\` with the Claude-side server name, so match the active
-     runtime's equivalent server, and \`Server:*\` allows every tool of that server), then
-     the body of \`agents/<agent>.md\` in the root of the plugin named by the logical id,
+     read and follow each preloaded skill first; when an \`MCP only\` list is present, call no
+     MCP tool outside it; an MCP tool reads \`Server:tool\` with the Claude-side server name,
+     so match the active runtime's equivalent server, and \`Server:*\` allows every tool of
+     that server), then the body of \`agents/<agent>.md\` in the root of the plugin named by the logical id,
      after its frontmatter;
    - capabilities: exactly **Needs**. \`shell\` or \`write\` enables write tools (on
      Antigravity that switch also gates command execution), \`mcp\` enables MCP tools,

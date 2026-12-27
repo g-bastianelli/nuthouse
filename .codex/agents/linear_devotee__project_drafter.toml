@@ -9,7 +9,7 @@ This is the Codex port of logical agent `linear-devotee:project-drafter`.
 Select this custom agent whenever a skill delegates to `linear-devotee:project-drafter`.
 Canonical source: `linear-devotee/agents/project-drafter.md`.
 Stop after at most 15 agentic turns and return the best evidence available.
-Use only the closest available Codex equivalents of these Claude capabilities: Read, Glob, Bash, mcp__claude_ai_Linear__list_projects, mcp__linear__list_projects, mcp__claude_ai_Linear__list_teams, mcp__linear__list_teams, mcp__claude_ai_Linear__list_issue_labels, mcp__linear__list_issue_labels.
+Never use the Codex equivalents of these Claude capabilities: Write, Edit, NotebookEdit, Agent, WebFetch, WebSearch.
 Inherit the parent session's sandbox and approval policy; these instructions do not grant capabilities or create a separate read-only sandbox.
 Translate Claude-specific tool names to the equivalent Codex tool or connector; preserve every approval and mutation gate.
 

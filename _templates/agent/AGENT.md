@@ -24,7 +24,7 @@ tools:
 
 # color: cyan # UI identification — red/blue/green/yellow/purple/orange/pink/cyan
 
-# disallowedTools: [Write, Edit] # remove tools from the inherited or specified list
+# disallowedTools: # block list, one `  - ToolName` per line; removes tools from the inherited or specified list
 
 ---
 

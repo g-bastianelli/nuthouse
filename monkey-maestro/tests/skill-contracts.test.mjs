@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -32,20 +33,22 @@ test("both runtimes discover the same canonical skills and resolvable shared con
   }
 });
 
-test("Linear retrieval agents have only read capabilities", () => {
-  for (const entry of fs.readdirSync(path.join(PLUGIN_ROOT, "agents"), { withFileTypes: true })) {
-    if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
-    const document = read(`agents/${entry.name}`);
-    const tools = frontmatter(document).match(/(?:^|\n)tools:\n([\s\S]*?)(?=\n\S|$)/);
-    expect(tools).not.toBeNull();
-    const names = [...tools[1].matchAll(/^\s*-\s*(.+)$/gm)].map((entry) => entry[1]);
-    expect(names.length).toBeGreaterThan(0);
-    expect(names.every((name) => /^mcp__(claude_ai_Linear|linear)__(get|list)_/.test(name))).toBe(
-      true,
-    );
-    // Each read is granted under both install names (claude.ai connector, Paradev).
-    const reads = (prefix) =>
-      names.filter((name) => name.startsWith(prefix)).map((name) => name.slice(prefix.length));
-    expect(reads("mcp__linear__")).toEqual(reads("mcp__claude_ai_Linear__"));
-  }
+// Frontmatter cannot allowlist Linear reads across installs, so a hook does (_adr/0011).
+test("read-only agents can read Linear but reach no other MCP tool", () => {
+  const config = JSON.parse(read("hooks/hooks.json"));
+  const [{ matcher, hooks }] = config.hooks.PreToolUse;
+  const decide = (tool_name) => {
+    if (!new RegExp(matcher).test(tool_name)) return "allow";
+    const run = spawnSync("sh", ["-c", hooks[0].command], {
+      env: { ...process.env, CLAUDE_PLUGIN_ROOT: PLUGIN_ROOT },
+      input: JSON.stringify({ tool_name, agent_type: "monkey-maestro:linear-reader" }),
+      encoding: "utf8",
+    });
+    expect(run.status).toBe(0);
+    return run.stdout ? JSON.parse(run.stdout).hookSpecificOutput.permissionDecision : "allow";
+  };
+  for (const tool of ["Read", "SubagentHandback", "mcp__any_Linear__ListIssues"])
+    expect([tool, decide(tool)]).toEqual([tool, "allow"]);
+  for (const tool of ["mcp__any_Linear__UpdateIssue", "mcp__github__merge_pull_request"])
+    expect([tool, decide(tool)]).toEqual([tool, "deny"]);
 });

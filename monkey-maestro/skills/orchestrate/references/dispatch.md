@@ -111,7 +111,7 @@ Inspect uncertain transport separately; never let recovery monopolize this seque
    Save only the exact issue's status to that id. Existing scope, relations, assignee,
    description, and project are not mutation fields.
 3. Dispatch one new `MODE: reservation` request after the write, including an uncertain
-   write. Its exact issue/status id is the readback; do not add a duplicate `get_issue`
+   write. Its exact issue/status id is the readback; do not add a duplicate issue read
    or paired selected/members requests. Require the intended status id/type, consistent membership
    and status across reads, same active run/revision, every current direct blocker terminal,
    and `startedCount <= maxConcurrency`. Missing pages, changed relations, or conflicting

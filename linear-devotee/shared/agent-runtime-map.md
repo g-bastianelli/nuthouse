@@ -13,10 +13,10 @@ route the active runtime supports:
    defines it once per conversation and reuses it for every invocation:
    - name: the Codex column's name;
    - system prompt: the **Limits** cell as opening instructions (stop within the turn cap,
-     read and follow each preloaded skill first, call no MCP tool outside the list; an MCP
-     tool reads `Server:tool` with the Claude-side server name, so match the active
-     runtime's equivalent server, and `Server:*` allows every tool of that server), then
-     the body of `agents/<agent>.md` in the root of the plugin named by the logical id,
+     read and follow each preloaded skill first; when an `MCP only` list is present, call no
+     MCP tool outside it; an MCP tool reads `Server:tool` with the Claude-side server name,
+     so match the active runtime's equivalent server, and `Server:*` allows every tool of
+     that server), then the body of `agents/<agent>.md` in the root of the plugin named by the logical id,
      after its frontmatter;
    - capabilities: exactly **Needs**. `shell` or `write` enables write tools (on
      Antigravity that switch also gates command execution), `mcp` enables MCP tools,
@@ -28,14 +28,14 @@ route the active runtime supports:
 3. **Inline.** Without subagent support, read that same body and perform its task yourself
    as one bounded step under its **Limits** and its input and output contract.
 
-| Logical id                            | Claude Code                           | Codex                                  | Tier                | Needs            | Limits                                                                                                                               |
-| ------------------------------------- | ------------------------------------- | -------------------------------------- | ------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `linear-devotee:issue-context`        | `linear-devotee:issue-context`        | `linear_devotee__issue_context`        | fast (`flash_lite`) | read, shell, mcp | ≤10 turns; MCP only `linear:get_issue`, `linear:list_comments`, `linear:list_issue_statuses`                                         |
-| `linear-devotee:issue-drafter`        | `linear-devotee:issue-drafter`        | `linear_devotee__issue_drafter`        | balanced (`flash`)  | read, shell, mcp | ≤15 turns; MCP only `linear:get_milestone`, `linear:get_project`, `linear:list_issue_labels`, `linear:list_issues`                   |
-| `linear-devotee:milestone-drafter`    | `linear-devotee:milestone-drafter`    | `linear_devotee__milestone_drafter`    | balanced (`flash`)  | read, shell, mcp | ≤15 turns; MCP only `linear:get_project`, `linear:list_issues`, `linear:list_milestones`                                             |
-| `linear-devotee:plan-auditor`         | `linear-devotee:plan-auditor`         | `linear_devotee__plan_auditor`         | balanced (`flash`)  | read             | ≤20 turns                                                                                                                            |
-| `linear-devotee:project-drafter`      | `linear-devotee:project-drafter`      | `linear_devotee__project_drafter`      | strong (`pro`)      | read, shell, mcp | ≤15 turns; MCP only `linear:list_projects`, `linear:list_teams`, `linear:list_issue_labels`                                          |
-| `linear-devotee:project-graph-loader` | `linear-devotee:project-graph-loader` | `linear_devotee__project_graph_loader` | fast (`flash_lite`) | read, shell, mcp | ≤12 turns; MCP only `linear:list_projects`, `linear:get_project`, `linear:list_milestones`, `linear:list_issues`, `linear:get_issue` |
+| Logical id                            | Claude Code                           | Codex                                  | Tier                | Needs            | Limits    |
+| ------------------------------------- | ------------------------------------- | -------------------------------------- | ------------------- | ---------------- | --------- |
+| `linear-devotee:issue-context`        | `linear-devotee:issue-context`        | `linear_devotee__issue_context`        | fast (`flash_lite`) | read, shell, mcp | ≤10 turns |
+| `linear-devotee:issue-drafter`        | `linear-devotee:issue-drafter`        | `linear_devotee__issue_drafter`        | balanced (`flash`)  | read, shell, mcp | ≤15 turns |
+| `linear-devotee:milestone-drafter`    | `linear-devotee:milestone-drafter`    | `linear_devotee__milestone_drafter`    | balanced (`flash`)  | read, shell, mcp | ≤15 turns |
+| `linear-devotee:plan-auditor`         | `linear-devotee:plan-auditor`         | `linear_devotee__plan_auditor`         | balanced (`flash`)  | read             | ≤20 turns |
+| `linear-devotee:project-drafter`      | `linear-devotee:project-drafter`      | `linear_devotee__project_drafter`      | strong (`pro`)      | read, shell, mcp | ≤15 turns |
+| `linear-devotee:project-graph-loader` | `linear-devotee:project-graph-loader` | `linear_devotee__project_graph_loader` | fast (`flash_lite`) | read, shell, mcp | ≤12 turns |
 
 On every route, pass only the input contract required by the delegated task and restate the
 agent's required output format in the delegation prompt.

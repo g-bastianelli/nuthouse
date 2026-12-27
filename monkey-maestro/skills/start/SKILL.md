@@ -3,7 +3,7 @@ name: start
 description: Activate full issue delivery for a Linear project, resolve Superset transport, record the explicit delivery scope once, and enter notification-driven supervision.
 argument-hint: "<linear-project-id> [--host <id>] [--superset-project <id>] [--agent <name>] [--max-concurrency <1-10>]"
 effort: high
-allowed-tools: Read, Bash(node:*), Bash(git rev-parse:*), Bash(superset status:*), Bash(superset hosts list:*), Bash(superset projects list:*), Bash(superset agents list:*), Bash(superset terminals list:*), Bash(superset agents read:*), Agent, mcp__claude_ai_Linear__save_comment, mcp__linear__save_comment
+allowed-tools: Read, Bash(node:*), Bash(git rev-parse:*), Bash(superset status:*), Bash(superset hosts list:*), Bash(superset projects list:*), Bash(superset agents list:*), Bash(superset terminals list:*), Bash(superset agents read:*), Agent
 ---
 
 # start

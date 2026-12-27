@@ -1,7 +1,7 @@
 # Linear provider and context reuse
 
 Use the active runtime's available Linear connector. Discover its actual read/write tools and
-schemas; do not require a Claude-specific MCP name on Codex. If no connector is available, use an
+schemas; the server name and its tool names both vary by install, so never assume either. If no connector is available, use an
 installed Linear CLI only after inspecting its help for the needed operation. Do not invent
 commands, endpoints, or field names. If neither provider works, report the access limitation.
 

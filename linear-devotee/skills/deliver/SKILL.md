@@ -3,7 +3,7 @@ name: deliver
 description: Deliver one Linear issue through implementation, PR review, corrections, protected merge, and verified Linear completion. Reuse its workspace and PR after interruption. Use for full delivery, including an authorized Maestro worker; brief or plan-only requests keep their narrower scope.
 argument-hint: "[issue-id] [existing-pr-url]"
 effort: high
-allowed-tools: Read, Glob, Grep, Write, Edit, Agent, ToolSearch, Skill(linear-devotee:plan *), Skill(git-gremlin:finish-pr *), Bash(node:*), Bash(git status:*), Bash(git branch --show-current), Bash(git branch --list:*), Bash(git diff:*), Bash(git log:*), Bash(git rev-parse:*), Bash(git remote -v), Bash(git remote get-url:*), Bash(git switch -c:*), Bash(git ls-files:*), Bash(git check-ignore:*), Bash(gh auth status:*), Bash(gh repo view:*), Bash(gh pr list:*), Bash(gh pr view:*), mcp__claude_ai_Linear__get_issue, mcp__linear__get_issue, mcp__claude_ai_Linear__list_issue_statuses, mcp__linear__list_issue_statuses, mcp__claude_ai_Linear__save_issue, mcp__linear__save_issue
+allowed-tools: Read, Glob, Grep, Write, Edit, Agent, ToolSearch, Skill(linear-devotee:plan *), Skill(git-gremlin:finish-pr *), Bash(node:*), Bash(git status:*), Bash(git branch --show-current), Bash(git branch --list:*), Bash(git diff:*), Bash(git log:*), Bash(git rev-parse:*), Bash(git remote -v), Bash(git remote get-url:*), Bash(git switch -c:*), Bash(git ls-files:*), Bash(git check-ignore:*), Bash(gh auth status:*), Bash(gh repo view:*), Bash(gh pr list:*), Bash(gh pr view:*)
 ---
 
 # linear-devotee:deliver

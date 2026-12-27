@@ -5,15 +5,15 @@ model: haiku
 effort: low
 maxTurns: 12
 color: purple
-tools:
-  - mcp__claude_ai_Linear__get_project
-  - mcp__linear__get_project
-  - mcp__claude_ai_Linear__list_comments
-  - mcp__linear__list_comments
-  - mcp__claude_ai_Linear__list_issues
-  - mcp__linear__list_issues
-  - mcp__claude_ai_Linear__get_issue
-  - mcp__linear__get_issue
+disallowedTools:
+  - Write
+  - Edit
+  - NotebookEdit
+  - Bash
+  - Monitor
+  - Agent
+  - WebFetch
+  - WebSearch
 ---
 
 # linear-reader
@@ -110,7 +110,9 @@ omit titles. Only requested `selected` issues include branch names and descripti
 
 ## Hard rules
 
-- Read-only: never mutate Linear or call Superset, GitHub, shell, or filesystem tools.
+- Read-only: use only the connected Linear server's read tools. Discover their names and
+  schemas; both vary by install. Never mutate Linear or call Superset, GitHub, shell, or
+  filesystem tools.
 - Retrieval only: never calculate readiness, capacity, selection, or runtime action.
 - Copy blocker ids only from each issue's current `relations.blockedBy` response.
 - Selected detail scope is exactly the requested issues plus their current direct blocker union.

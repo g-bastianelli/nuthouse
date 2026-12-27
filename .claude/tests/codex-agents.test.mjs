@@ -160,7 +160,13 @@ describe("Codex agent parity", () => {
   });
 
   test("derives prompt-defined subagent capabilities and limits from the Claude frontmatter", () => {
-    const agent = (fields) => ({ sourcePath: "x.md", skills: [], tools: [], ...fields });
+    const agent = (fields) => ({
+      sourcePath: "x.md",
+      skills: [],
+      tools: [],
+      disallowedTools: [],
+      ...fields,
+    });
     expect(agentNeeds(agent({ tools: ["Glob", "Bash", "mcp__srv__get_issue"] }))).toEqual([
       "read",
       "shell",
@@ -168,6 +174,14 @@ describe("Codex agent parity", () => {
     ]);
     expect(agentNeeds(agent({ tools: ["WebFetch"] }))).toEqual(["web"]);
     expect(agentNeeds(agent({}))).toEqual(["all"]);
+    expect(
+      agentNeeds(
+        agent({ disallowedTools: ["Write", "Edit", "NotebookEdit", "Agent", "Bash", "Monitor"] }),
+      ),
+    ).toEqual(["read", "mcp", "web"]);
+    expect(() => agentNeeds(agent({ disallowedTools: ["Edits"] }))).toThrow(
+      "x.md: no capability mapping for tool Edits",
+    );
     expect(() => agentNeeds(agent({ tools: ["Read", "Frobnicate"] }))).toThrow(
       "x.md: no capability mapping for tool Frobnicate",
     );
@@ -183,9 +197,6 @@ describe("Codex agent parity", () => {
     expect(agentLimits(agent({ tools: ["mcp__claude_ai_Linear__get__thing"] }))).toBe(
       "MCP only `Linear:get__thing`",
     );
-    expect(
-      agentLimits(agent({ tools: ["mcp__claude_ai_Linear__get_issue", "mcp__linear__get_issue"] })),
-    ).toBe("MCP only `linear:get_issue`");
     expect(agentLimits(agent({ tools: ["mcp__srv"] }))).toBe("MCP only `srv:*`");
     expect(agentLimits(agent({}))).toBe("");
     expect(
@@ -219,6 +230,11 @@ describe("Codex agent parity", () => {
         "---\nname: reader\ndescription: Reads.\nskills: []\ntools:\n  - Read\n---\nBody\n",
       );
       expect(listAgentSources(root)[0].skills).toEqual([]);
+      fs.writeFileSync(
+        path.join(directory, "reader.md"),
+        "---\nname: reader\ndescription: Reads.\ndisallowedTools: [Write]\n---\nBody\n",
+      );
+      expect(() => listAgentSources(root)).toThrow("disallowedTools must be a block list");
     } finally {
       fs.rmSync(root, { recursive: true });
     }

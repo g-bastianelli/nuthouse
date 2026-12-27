@@ -13,10 +13,10 @@ route the active runtime supports:
    defines it once per conversation and reuses it for every invocation:
    - name: the Codex column's name;
    - system prompt: the **Limits** cell as opening instructions (stop within the turn cap,
-     read and follow each preloaded skill first, call no MCP tool outside the list; an MCP
-     tool reads `Server:tool` with the Claude-side server name, so match the active
-     runtime's equivalent server, and `Server:*` allows every tool of that server), then
-     the body of `agents/<agent>.md` in the root of the plugin named by the logical id,
+     read and follow each preloaded skill first; when an `MCP only` list is present, call no
+     MCP tool outside it; an MCP tool reads `Server:tool` with the Claude-side server name,
+     so match the active runtime's equivalent server, and `Server:*` allows every tool of
+     that server), then the body of `agents/<agent>.md` in the root of the plugin named by the logical id,
      after its frontmatter;
    - capabilities: exactly **Needs**. `shell` or `write` enables write tools (on
      Antigravity that switch also gates command execution), `mcp` enables MCP tools,
@@ -28,9 +28,9 @@ route the active runtime supports:
 3. **Inline.** Without subagent support, read that same body and perform its task yourself
    as one bounded step under its **Limits** and its input and output contract.
 
-| Logical id                     | Claude Code                    | Codex                           | Tier                | Needs | Limits                                                                                                     |
-| ------------------------------ | ------------------------------ | ------------------------------- | ------------------- | ----- | ---------------------------------------------------------------------------------------------------------- |
-| `monkey-maestro:linear-reader` | `monkey-maestro:linear-reader` | `monkey_maestro__linear_reader` | fast (`flash_lite`) | mcp   | ≤12 turns; MCP only `linear:get_project`, `linear:list_comments`, `linear:list_issues`, `linear:get_issue` |
+| Logical id                     | Claude Code                    | Codex                           | Tier                | Needs     | Limits    |
+| ------------------------------ | ------------------------------ | ------------------------------- | ------------------- | --------- | --------- |
+| `monkey-maestro:linear-reader` | `monkey-maestro:linear-reader` | `monkey_maestro__linear_reader` | fast (`flash_lite`) | read, mcp | ≤12 turns |
 
 On every route, pass only the input contract required by the delegated task and restate the
 agent's required output format in the delegation prompt.

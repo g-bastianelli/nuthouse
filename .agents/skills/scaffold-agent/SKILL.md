@@ -19,8 +19,8 @@ Create one canonical `<plugin>/agents/<agent>.md` and derive the Codex port from
    - parent plugin and kebab-case functional role name;
    - routing description and read-only/write-capable boundary;
    - model/effort when inheritance is unsuitable;
-   - minimal explicit tools allowlist; grant each Linear MCP tool under both install names,
-     `mcp__claude_ai_Linear__<tool>` and `mcp__linear__<tool>` (an unresolved name is skipped);
+   - minimal explicit tools allowlist, or for an agent that reads Linear the `disallowedTools`
+     denylist and `read-only-agents.mjs` hook described in `_adr/0011`;
    - compact structured input and deterministic output;
    - optional shared contract and turn/memory constraints.
 3. Reject vague or persona-only names (`agent`, `helper`, `worker`, `seer`, `oracle`) and a name
@@ -54,5 +54,5 @@ scaffold-agent
 ```
 
 Never commit, push, rebase, overwrite an existing agent without explicit authorization, leave an
-empty tool allowlist, add decorative voice, invent missing evidence, or edit generated Codex TOML
-by hand. Personal installation remains a separate user-requested action.
+agent without a `tools` or `disallowedTools` list, add decorative voice, invent missing evidence,
+or edit generated Codex TOML by hand. Personal installation remains a separate user-requested action.
