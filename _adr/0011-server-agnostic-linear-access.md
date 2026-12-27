@@ -27,6 +27,7 @@ reading the tools an agent actually receives:
 | `tools: mcp__linear__*`            | the whole server, including 66 create/update/delete tools |
 | `tools: mcp__linear__List*`        | nothing                                                   |
 | `tools: mcp__*__List*`             | nothing                                                   |
+| `tools: mcp__*`                    | nothing; an agent with only this entry refuses to start   |
 | `disallowedTools: mcp__*__Create*` | ignored; the tools stay available                         |
 
 Plugin agents also ignore the `hooks`, `mcpServers`, and `permissionMode` fields
@@ -37,7 +38,8 @@ receive `agent_type` (https://code.claude.com/docs/en/hooks).
 
 - No agent or skill frontmatter names a Linear MCP server or tool. Agents inherit whatever
   Linear server the session has and discover its tools, as `provider-selection.md` says.
-- Those agents withhold built-in write, web, and delegation tools with `disallowedTools`.
+- Those agents withhold built-in write, web, and delegation tools with `disallowedTools`,
+  which also keeps those tools' definitions out of the agent's context.
 - A `PreToolUse` hook, `read-only-agents.mjs`, guards the plugin's agents. A call it receives is
   denied unless the server name contains `linear` and the tool name starts with a read verb. A
   crash inside the script also blocks the call.

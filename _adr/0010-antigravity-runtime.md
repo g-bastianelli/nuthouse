@@ -68,11 +68,10 @@ first route the runtime supports:
 2. **Prompt-defined subagent** for runtimes that can define one at runtime. On
    Antigravity this means `define_subagent` followed by `invoke_subagent`:
    - the system prompt is the canonical agent body, prefixed with a generated **Limits**
-     cell (`maxTurns`, preloaded `skills`, and the allowed MCP tools written
-     `Server:tool` with the Claude-side server name);
-   - capability switches come from the Claude allowlist. Antigravity's MCP access is
-     all-or-nothing for both `EnableMCPTools` and the documented agent `inheritMcp`, so the
-     MCP allowlist is enforced only by that prompt;
+     cell (`maxTurns` and preloaded `skills`);
+   - capability switches come from the Claude tool lists. Antigravity's MCP access is
+     all-or-nothing for both `EnableMCPTools` and the documented agent `inheritMcp`, so only
+     the agent body keeps MCP use read-only (ADR 0011);
    - a neutral **Tier** comes from the Claude model (`haiku`→`flash_lite`,
      `sonnet`→`flash`, `opus`→`pro`).
 3. **Inline** execution of the same body when the runtime has no subagent support.

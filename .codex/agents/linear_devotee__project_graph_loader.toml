@@ -9,7 +9,7 @@ This is the Codex port of logical agent `linear-devotee:project-graph-loader`.
 Select this custom agent whenever a skill delegates to `linear-devotee:project-graph-loader`.
 Canonical source: `linear-devotee/agents/project-graph-loader.md`.
 Stop after at most 12 agentic turns and return the best evidence available.
-Never use the Codex equivalents of these Claude capabilities: Write, Edit, NotebookEdit, Agent, WebFetch, WebSearch.
+Never use the Codex equivalents of these Claude capabilities: Write, Edit, NotebookEdit, Agent, Skill, Artifact, WebFetch, WebSearch.
 Inherit the parent session's sandbox and approval policy; these instructions do not grant capabilities or create a separate read-only sandbox.
 Translate Claude-specific tool names to the equivalent Codex tool or connector; preserve every approval and mutation gate.
 

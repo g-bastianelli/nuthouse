@@ -1,18 +1,22 @@
 import { expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
 import path from "node:path";
 
-const SCRIPT = path.resolve(import.meta.dir, "../src/read-only-agents.mjs");
+const REPO_ROOT = path.resolve(import.meta.dir, "../../..");
+const SCRIPT = path.join(REPO_ROOT, "_shared/runtime/src/read-only-agents.mjs");
 
-function denied(tool_name, agent_type = "plugin:scout") {
-  const run = spawnSync("node", [SCRIPT, "plugin"], {
-    input: JSON.stringify({ tool_name, agent_type }),
-    encoding: "utf8",
-  });
-  expect(run.status).toBe(0);
-  if (!run.stdout) return false;
-  return JSON.parse(run.stdout).hookSpecificOutput.permissionDecision === "deny";
+function guard(input) {
+  return spawnSync("node", [SCRIPT, "plugin"], { input, encoding: "utf8" });
 }
+
+function decision(run) {
+  expect(run.status).toBe(0);
+  return run.stdout ? JSON.parse(run.stdout).hookSpecificOutput.permissionDecision : "allow";
+}
+
+const decide = (tool_name, agent_type = "plugin:scout") =>
+  decision(guard(JSON.stringify({ tool_name, agent_type })));
 
 test("lets a read-only agent read Linear whatever the server and tool naming", () => {
   for (const tool of [
@@ -21,7 +25,7 @@ test("lets a read-only agent read Linear whatever the server and tool naming", (
     "mcp__claude_ai_Linear__get_issue",
     "mcp__plugin_some-plugin_linear__list_comments",
   ])
-    expect([tool, denied(tool)]).toEqual([tool, false]);
+    expect([tool, decide(tool)]).toEqual([tool, "allow"]);
 });
 
 test("denies a read-only agent every other tool, including unknown verbs", () => {
@@ -36,20 +40,39 @@ test("denies a read-only agent every other tool, including unknown verbs", () =>
     "mcp__linear",
     "Skill",
   ])
-    expect([tool, denied(tool)]).toEqual([tool, true]);
+    expect([tool, decide(tool)]).toEqual([tool, "deny"]);
 });
 
 test("leaves the main session and other plugins' agents alone", () => {
-  for (const agent of [undefined, null, "Explore", "plugin-two:scout"]) {
-    const run = spawnSync("node", [SCRIPT, "plugin"], {
-      input: JSON.stringify({ tool_name: "mcp__linear__UpdateIssue", agent_type: agent }),
-      encoding: "utf8",
-    });
-    expect([agent, run.status, run.stdout]).toEqual([agent, 0, ""]);
-  }
+  for (const agent of [null, "Explore", "plugin-two:scout"])
+    expect([agent, decide("mcp__linear__UpdateIssue", agent)]).toEqual([agent, "allow"]);
+  expect(decision(guard('{"tool_name":"mcp__linear__UpdateIssue"}'))).toBe("allow");
 });
 
 test("blocks the call when the guard itself fails", () => {
-  const run = spawnSync("node", [SCRIPT, "plugin"], { input: "not json", encoding: "utf8" });
-  expect(run.status).toBe(2);
+  expect(guard("not json").status).toBe(2);
+});
+
+test("both plugins wire the same guard to their own agents", () => {
+  const matchers = ["linear-devotee", "monkey-maestro"].map((plugin) => {
+    const root = path.join(REPO_ROOT, plugin);
+    const config = JSON.parse(fs.readFileSync(path.join(root, "hooks/hooks.json"), "utf8"));
+    const [{ matcher, hooks }] = config.hooks.PreToolUse;
+    const reach = (tool_name) => {
+      if (!new RegExp(matcher).test(tool_name)) return "allow";
+      return decision(
+        spawnSync("sh", ["-c", hooks[0].command], {
+          env: { ...process.env, CLAUDE_PLUGIN_ROOT: root },
+          input: JSON.stringify({ tool_name, agent_type: `${plugin}:scout` }),
+          encoding: "utf8",
+        }),
+      );
+    };
+    for (const tool of ["Read", "SubagentHandback", "mcp__any_Linear__ListIssues"])
+      expect([plugin, tool, reach(tool)]).toEqual([plugin, tool, "allow"]);
+    for (const tool of ["mcp__any_Linear__UpdateIssue", "mcp__github__get_commit", "CronCreate"])
+      expect([plugin, tool, reach(tool)]).toEqual([plugin, tool, "deny"]);
+    return matcher;
+  });
+  expect(matchers[0]).toBe(matchers[1]);
 });

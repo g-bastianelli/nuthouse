@@ -10,6 +10,8 @@ disallowedTools:
   - Edit
   - NotebookEdit
   - Agent
+  - Skill
+  - Artifact
   - WebFetch
   - WebSearch
 ---

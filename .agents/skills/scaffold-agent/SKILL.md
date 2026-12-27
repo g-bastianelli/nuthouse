@@ -1,6 +1,6 @@
 ---
 name: scaffold-agent
-description: Scaffold a dedicated functional subagent for an existing nuthouse plugin. Use when a recurring task needs isolated context, an explicit tool allowlist, and a strict input/output contract.
+description: Scaffold a dedicated functional subagent for an existing nuthouse plugin. Use when a recurring task needs isolated context, an explicit tool boundary, and a strict input/output contract.
 model: haiku
 ---
 
@@ -46,7 +46,7 @@ scaffold-agent
   Plugin:       <plugin>
   Agent:        <plugin>:<agent>
   Boundary:     read-only | write-capable
-  Tools:        <allowlist>
+  Tools:        <allowed or denied tools>
   Input/output: <contract summary>
   Canonical:    <plugin>/agents/<agent>.md
   Codex port:   .codex/agents/<generated-name>.toml

@@ -20,6 +20,7 @@ unavailable metadata blocks external creation.
 
 Use scoped reads and paginate when completeness matters, especially issue lists, blocking
 relations, and exact-marker recovery. Do not turn an incomplete page into a complete graph.
-Scouts and drafters use only that server's read tools and no other MCP server. Skills own mutations within user authorization. An ambiguous
-write failure must be reconciled through the same workspace and exact mutation marker before
-retrying; switching providers is not a reason to replay a potentially successful write.
+Scouts and drafters use only that server's read tools. Skills own mutations within user
+authorization. An ambiguous write failure must be reconciled through the same workspace and exact
+mutation marker before retrying; switching providers is not a reason to replay a potentially
+successful write.

@@ -37,6 +37,8 @@ const TOOL_NEEDS = new Map([
   ["WebFetch", "web"],
   ["WebSearch", "web"],
   ["Agent", "agents"],
+  ["Skill", "agents"],
+  ["Artifact", "web"],
 ]);
 const NEED_ORDER = ["read", "shell", "write", "mcp", "web", "agents"];
 
@@ -57,29 +59,19 @@ export function agentNeeds(agent) {
   // Mapping the denied names too catches a typo that Claude Code would silently ignore.
   const denied = new Set(agent.disallowedTools);
   denied.forEach(needOf);
-  if (agent.tools.length === 0 && denied.size === 0) return ["all"];
   // An omitted Claude allowlist inherits every tool except the denied ones.
   const granted = agent.tools.length > 0 ? agent.tools : [...TOOL_NEEDS.keys(), "mcp__*"];
   const needs = new Set(granted.filter((tool) => !denied.has(tool)).map(needOf));
   return NEED_ORDER.filter((need) => needs.has(need));
 }
 
-// Per-agent constraints a prompt-defined subagent must state itself: no runtime switch carries
-// them, and Antigravity's MCP switch grants every MCP tool.
+// Per-agent constraints a prompt-defined subagent must state itself: no runtime switch carries them.
 export function agentLimits(agent) {
-  // Keep the server: another server's tool of the same name stays outside the list.
-  const mcp = agent.tools
-    .filter((tool) => tool.startsWith("mcp__"))
-    .map((tool) => {
-      const [server, ...name] = tool.slice("mcp__".length).split("__");
-      return `\`${server.replace(/^claude_ai_/, "")}:${name.join("__") || "*"}\``;
-    });
   return [
     agent.maxTurns ? `≤${agent.maxTurns} turns` : null,
     agent.skills.length > 0
       ? `preload ${agent.skills.map((skill) => `\`${skill}\``).join(", ")}`
       : null,
-    mcp.length > 0 ? `MCP only ${mcp.join(", ")}` : null,
   ]
     .filter(Boolean)
     .join("; ");
@@ -323,16 +315,11 @@ route the active runtime supports:
    defines it once per conversation and reuses it for every invocation:
    - name: the Codex column's name;
    - system prompt: the **Limits** cell as opening instructions (stop within the turn cap,
-     read and follow each preloaded skill first; when an \`MCP only\` list is present, call no
-     MCP tool outside it; an MCP tool reads \`Server:tool\` with the Claude-side server name,
-     so match the active runtime's equivalent server, and \`Server:*\` allows every tool of
-     that server), then the body of \`agents/<agent>.md\` in the root of the plugin named by the logical id,
-     after its frontmatter;
+     read and follow each preloaded skill first), then the body of \`agents/<agent>.md\` in
+     the root of the plugin named by the logical id, after its frontmatter;
    - capabilities: exactly **Needs**. \`shell\` or \`write\` enables write tools (on
      Antigravity that switch also gates command execution), \`mcp\` enables MCP tools,
-     \`agents\` enables subagent tools, \`all\` enables every switch; enable nothing else.
-     Antigravity's MCP switch grants every MCP tool, so the **Limits** list is enforced by
-     the prompt alone;
+     \`agents\` enables subagent tools; enable nothing else;
    - model: **Tier**, using the parenthesized Antigravity value as \`invoke_subagent\`'s
      \`Model\` or the runtime's closest equivalent.
 3. **Inline.** Without subagent support, read that same body and perform its task yourself

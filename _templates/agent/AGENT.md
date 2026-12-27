@@ -1,5 +1,5 @@
 <!-- template-meta
-required_frontmatter: [name, description, tools]
+required_frontmatter: [name, description, tools or disallowedTools]
 optional_frontmatter: [model, effort, skills, memory, maxTurns, color, disallowedTools]
 required_sections: []
 variables: [agent, description, tools]

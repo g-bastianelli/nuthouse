@@ -52,25 +52,9 @@ an exact preparation or manual recovery action.
 
 ### Linear permissions
 
-Skills do not pre-approve Linear tools, because the server and tool names depend on your
-install. To run unattended outside bypass mode on Claude Code, allow the reads and the writes
-this plugin needs in `permissions.allow`, under your own server's names. With Paradev's Linear:
-
-```json
-{
-  "permissions": {
-    "allow": [
-      "mcp__linear__List*",
-      "mcp__linear__Query*",
-      "mcp__linear__Search*",
-      "mcp__linear__DescribeEntityTypes",
-      "mcp__linear__RetrieveEntities",
-      "mcp__linear__PostComment",
-      "mcp__linear__UpdateIssue"
-    ]
-  }
-}
-```
+To run unattended outside bypass mode on Claude Code, allow the Linear tools listed in
+[Linear Devotee](../linear-devotee/README.md#linear-permissions), plus the comment tool that
+records controls: `mcp__linear__PostComment` with Paradev's Linear.
 
 ## Start a project
 
