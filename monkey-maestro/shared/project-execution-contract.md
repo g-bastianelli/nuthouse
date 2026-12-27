@@ -203,7 +203,9 @@ keeps the worker unlaunched.
 
 Linear-backed public skills never hydrate a whole Linear project into their main context.
 They dispatch the read-only `monkey-maestro:linear-reader` and consume only its marker
-comments, status types, blocker identifiers, and scoped unknowns. Full descriptions are
+comments, status types, blocker identifiers, and scoped unknowns. For display, `status` also
+requests titles from the same project read. Titles never determine identity, readiness,
+membership, or capacity. Full descriptions are
 returned only for exact selected issue ids when rendering worker prompts. The reader
 never decides readiness, capacity, or runtime actions. Quick-fix spawn does not dispatch
 the reader at all.

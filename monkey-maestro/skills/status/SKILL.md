@@ -24,9 +24,9 @@ status, or relations.
 ## Workflow
 
 1. Require one exact Linear project reference and dispatch
-   `monkey-maestro:linear-reader` in `MODE: project`. Consume only its project identity,
-   marker comments, minimal status/blocker rows, and scoped unknowns. A failed page makes
-   the whole project snapshot unavailable rather than partial.
+   `monkey-maestro:linear-reader` in `MODE: project` with `INCLUDE_TITLES: true`. Consume its project
+   identity, marker comments, status/blocker rows with optional titles, and scoped unknowns.
+   A failed page makes the whole project snapshot unavailable rather than partial.
 2. Pass the complete marker-bearing control comments through
    `scripts/records.mjs resolve-controls`. Treat an unavailable or conflicting latest
    control as unusable; do not guess. Read the run group only from a usable control;
@@ -45,6 +45,10 @@ status, or relations.
    or an automatic wake-up for later external Linear changes.
 
 ## Report
+
+Start with what can proceed or why work is waiting. Pair issue ids with available titles
+and name the direct blocker. If a dependency cannot be checked, say what is unknown.
+Use the fields below for supporting detail.
 
 ```text
 monkey-maestro:status report
