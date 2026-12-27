@@ -1,6 +1,6 @@
 # Finish-PR behavioral evaluation
 
-Exercise the same scenarios in Codex and Claude Code with the local plugin loaded. Use an
+Exercise the same scenarios in Codex, Claude Code, and Antigravity with the local plugin loaded. Use an
 isolated Git repository for native-review tests. Live GitHub mutation scenarios need an explicit
 test PR and delivery scope; record the actual commands, findings, decisions, and observed outcome.
 These are evaluation cases, not claims that every live-provider path has already passed.

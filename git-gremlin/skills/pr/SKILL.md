@@ -80,6 +80,7 @@ than inventing PR content.
    before invoking simplification or review:
    - Codex: [native Codex review](../../shared/codex-review.md).
    - Claude Code: [native Claude Code review](../../shared/claude-review.md).
+   - Antigravity: [native Antigravity review](../../shared/antigravity-review.md).
 
    Await findings and resolve them under the existing implementation authority. A PR-only
    request with blocking defects returns the findings and missing repair authority without

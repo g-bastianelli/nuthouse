@@ -1,6 +1,6 @@
 ---
 name: finish-pr
-description: Finish an existing GitHub PR through native Codex or Claude review, scoped fixes, CI, review comments, and a protected merge. Use for explicit PR completion or an authorized full-delivery handoff; inspection and review alone do not authorize merge.
+description: Finish an existing GitHub PR through native Codex, Claude, or Antigravity review, scoped fixes, CI, review comments, and a protected merge. Use for explicit PR completion or an authorized full-delivery handoff; inspection and review alone do not authorize merge.
 effort: high
 argument-hint: "<PR URL>"
 allowed-tools: Read, Edit, Write, Bash(node:*), Skill(git-gremlin:commit), Skill(git-gremlin:handle-review-comments), Skill(moon-moth:verify), Skill(simplify), Skill(code-review), Bash(git status:*), Bash(git log:*), Bash(git show:*), Bash(git ls-files:*), Bash(git diff:*), Bash(git rev-parse:*), Bash(git remote:*), Bash(git config:*), Bash(git fetch:*), Bash(git merge-base:*), Bash(git merge --ff-only:*), Bash(git push:*), Bash(git check-ignore:*), Bash(gh auth status:*), Bash(gh repo view:*), Bash(gh pr view:*), Bash(gh pr checks:*), Bash(gh pr ready:*), Bash(gh pr merge:*), Bash(gh api:*), Bash(codex review:*), Bash(claude -p:*)
@@ -53,6 +53,7 @@ change permission modes or accept a permission prompt automatically to keep deli
    another native review when their existing completion remains valid and the delta is empty.
    - In Codex, read [native Codex review](../../shared/codex-review.md) before review.
    - In Claude Code, read [native Claude Code review](../../shared/claude-review.md) before review.
+   - In Antigravity, read [native Antigravity review](../../shared/antigravity-review.md) before review.
 
 3. **Repair and verify.** Read all current review threads and review bodies with pagination;
    include outdated unresolved threads and actionable feedback in ordinary PR comments. Fix

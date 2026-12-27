@@ -166,10 +166,11 @@ review facility.
 The delivery owner runs the native review and reads its findings; git-gremlin's
 `shared/native-review.md` decides the target and the stop rule. The full review is:
 
-| Worker runtime | Native review                                                                                            |
-| -------------- | -------------------------------------------------------------------------------------------------------- |
-| Codex          | `codex review --base <verified-base-ref>`                                                                |
-| Claude Code    | Local `/code-review high <verified-base-ref>...HEAD --max-findings default`, awaited through completion. |
+| Worker runtime | Native review                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Codex          | `codex review --base <verified-base-ref>`                                                                           |
+| Claude Code    | Local `/code-review high <verified-base-ref>...HEAD --max-findings default`, awaited through completion.            |
+| Antigravity    | Fresh read-only review subagent (`define_subagent` + `invoke_subagent`) over the `<verified-base-ref>...HEAD` diff. |
 
 You do not need to invoke these commands manually during full delivery. A successful
 review command can still contain findings. The owner fixes blocking defects within the

@@ -38,7 +38,7 @@ transactional concurrency guarantee. Superset's reuse decision is branch-based, 
 atomic per-task lock; ambiguous creation or missing identity readback prevents launch.
 
 Issue leads can use bounded specialists when useful. They retain integration ownership
-and use Codex's or Claude's native reviewer. Required approvals, fresh checks, resolved
+and use the worker runtime's native review facility (Codex, Claude, or Antigravity). Required approvals, fresh checks, resolved
 review findings/threads, and repository protections still govern merge. Enabling
 auto-merge or entering a merge queue is pending work. Completion requires observed merge
 and a completed Linear status readback; a quiet terminal proves neither.

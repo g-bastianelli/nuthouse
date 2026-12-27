@@ -1,6 +1,6 @@
 # Pre-publication code review evaluation
 
-Exercise each case in Codex and Claude Code with the local plugin loaded. Use isolated Git
+Exercise each case in Codex, Claude Code, and Antigravity with the local plugin loaded. Use isolated Git
 repositories for native review and a specifically authorized test PR for GitHub mutations.
 Record the actual behavior separately from these expected outcomes; a walkthrough is not live
 provider evidence.

@@ -62,5 +62,6 @@ merge or Linear completion.
 
 When implementing under that handoff, read the installed Git Gremlin
 `shared/native-review.md` implementation-simplification section before final checks and the
-implementation commit. Read only its active provider reference (`shared/codex-review.md` or
-`shared/claude-review.md`) to execute the pass; carry its completion into the PR handoff.
+implementation commit. Read only its active provider reference (`shared/codex-review.md`,
+`shared/claude-review.md`, or `shared/antigravity-review.md`) to execute the pass; carry its
+completion into the PR handoff.

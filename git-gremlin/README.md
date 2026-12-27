@@ -2,7 +2,7 @@
 
 ![git-gremlin](./assets/banner.png)
 
-Commit, draft PR, and complete PR delivery for Claude Code and Codex.
+Commit, draft PR, and complete PR delivery for Claude Code, Codex, and Antigravity.
 
 It recognizes commit or PR intent, drafts the boring text from the current git state, stages
 dirty changes when an actual commit needs them, and publishes local branches as draft PRs
@@ -44,20 +44,24 @@ permissions stay in one place.
 
 With implementation or explicit cleanup authority, the delivery simplifies its scoped staged,
 unstaged, untracked, and already committed implementation once before final checks and the
-implementation commit. Claude Code uses `/simplify`; Codex performs focused cleanup in its active
-session. PR publication reuses that completion. PR-only requests skip mutating cleanup.
-Both `pr` and `finish-pr` use native `codex review --base` or Claude Code's local `/code-review`
-and read their findings. Review is required before publication even without a spec or Linear
-issue. [`shared/native-review.md`](shared/native-review.md) owns the review target,
-blocking findings, and the stop rule. An implementation handoff corrects blocking defects; a PR-only request reports defects without acquiring repair authority. Text-only PR
-drafting stops at the proposal. Later reviews cover only uncovered delivery commits before push;
-a proven clean base integration advances coverage without being called a reviewed head.
-`finish-pr` reuses current zero-delta pre-publication review evidence and
-checks GitHub directly through `gh`. A successful reviewer command is not a clean review.
-CI, outstanding change requests, unresolved threads, and branch protections retain
-their own gates. A queued PR returns `waiting`; an unavailable reviewer or unresolved product
-decision returns a specific blocker. Standalone commit, PR drafting, and review-only requests
-keep their original scope.
+implementation commit. Claude Code uses `/simplify`; Codex and Antigravity perform focused
+cleanup in the active session. PR publication reuses that completion. PR-only requests skip
+mutating cleanup. Both `pr` and `finish-pr` use the active runtime's native review facility —
+`codex review --base`, Claude Code's local `/code-review`, or Antigravity's fresh read-only
+review subagent (`define_subagent` + `invoke_subagent`) — and read their findings. Review is
+required before publication even without a spec or Linear issue.
+[`shared/native-review.md`](shared/native-review.md) owns the review target, blocking findings,
+and the stop rule; provider execution lives in [`shared/codex-review.md`](shared/codex-review.md),
+[`shared/claude-review.md`](shared/claude-review.md), and
+[`shared/antigravity-review.md`](shared/antigravity-review.md). An implementation handoff
+corrects blocking defects; a PR-only request reports defects without acquiring repair authority.
+Text-only PR drafting stops at the proposal. Later reviews cover only uncovered delivery commits
+before push; a proven clean base integration advances coverage without being called a reviewed
+head. `finish-pr` reuses current zero-delta pre-publication review evidence and checks GitHub
+directly through `gh`. A successful reviewer command is not a clean review. CI, outstanding
+change requests, unresolved threads, and branch protections retain their own gates. A queued PR
+returns `waiting`; an unavailable reviewer or unresolved product decision returns a specific
+blocker. Standalone commit, PR drafting, and review-only requests keep their original scope.
 
 For an automatic delivery caller, `scripts/wait-pr.mjs` observes one exact PR at a bounded
 interval, then reports a relevant change, expiration, or unavailable evidence. The worker owns
@@ -84,3 +88,9 @@ codex plugin marketplace add g-bastianelli/nuthouse
 ```
 
 Then open `/plugins` and install `git-gremlin`.
+
+Antigravity CLI:
+
+```text
+agy plugin install https://github.com/g-bastianelli/nuthouse/git-gremlin
+```
