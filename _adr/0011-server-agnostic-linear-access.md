@@ -45,9 +45,10 @@ receive `agent_type` (https://code.claude.com/docs/en/hooks).
   It does not cover all built-ins: `SubagentHandback`, which some subagents need to return their
   report, must not depend on a list kept here, and other sessions should not pay a Node process
   on each file read.
-- One workflow uses one Linear server, chosen by the calling skill and named to its agents.
-- Skills no longer pre-approve Linear writes. The READMEs tell users which two write tools to
-  allow for their own server; a whole-server rule would also allow deletes and merges.
+- One workflow uses one Linear server: the one that resolves the supplied ids. If several do, the
+  skill asks and the agent reports the ambiguity.
+- Skills no longer pre-approve Linear writes. The plugin docs list the reads and writes to
+  allow for the user's own server; a whole-server rule would also allow deletes and merges.
 
 The Codex generator derives **Needs** from `disallowedTools` and rejects a name it cannot
 classify.

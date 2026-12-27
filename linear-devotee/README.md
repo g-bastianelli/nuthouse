@@ -71,15 +71,28 @@ or quiet terminal is not completion. Only an observed merged PR and the actual t
 Linear state produce `done`. If merge succeeded but the Linear update failed, recovery performs
 only the missing status reconciliation. It never starts another PR or reopens a terminal issue.
 
-### Linear write permissions
+### Linear permissions
 
-Skills do not pre-approve Linear writes, because the server and tool names depend on your
-install. To run unattended outside bypass mode on Claude Code, allow the issue-update and
-comment tools of your own server in `permissions.allow`. With Paradev's Linear these are:
+Skills do not pre-approve Linear tools, because the server and tool names depend on your
+install. To run unattended outside bypass mode on Claude Code, allow the reads and the writes
+this plugin needs in `permissions.allow`, under your own server's names. With Paradev's Linear:
 
 ```json
-{ "permissions": { "allow": ["mcp__linear__UpdateIssue", "mcp__linear__PostComment"] } }
+{
+  "permissions": {
+    "allow": [
+      "mcp__linear__List*",
+      "mcp__linear__Query*",
+      "mcp__linear__Search*",
+      "mcp__linear__DescribeEntityTypes",
+      "mcp__linear__RetrieveEntities",
+      "mcp__linear__UpdateIssue"
+    ]
+  }
+}
 ```
+
+Project, milestone, and issue creation still ask for approval.
 
 ## Delegation
 

@@ -7,9 +7,9 @@ operation. Do not invent commands, endpoints, or field names. If neither provide
 the access limitation.
 
 Use one Linear server for the whole workflow. When several are connected, they may belong to
-different workspaces: the calling skill picks the one that holds the subject, asks the user if
-that stays ambiguous, and names it in every agent delegation. An agent that finds several and
-was given none reports the ambiguity instead of an empty or complete result.
+different workspaces: use the one that resolves the supplied ids or source links. If several do,
+or none does, a skill asks the user and an agent reports the ambiguity instead of an empty or
+complete result.
 
 A caller may pass current raw Linear records as `LINEAR_CONTEXT`, inline or by an absolute
 readable path, with the relevant identifiers and retrieval context. Reuse these records for
