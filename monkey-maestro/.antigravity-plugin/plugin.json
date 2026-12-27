@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "monkey-maestro",
   "displayName": "Monkey Maestro",
-  "version": "1.0.31",
+  "version": "1.0.32",
   "description": "Supervise authorized Linear issue delivery through native review and protected merge in isolated Superset workspaces.",
   "author": {
     "name": "g-bastianelli"

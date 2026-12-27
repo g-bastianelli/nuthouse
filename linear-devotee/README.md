@@ -62,7 +62,7 @@ their own scope. The startup hooks yield to an explicit delivery owner.
 GitHub lifecycle to `git-gremlin:finish-pr`. Fresh issue/source and Git reconciliation routes a
 CI/review-only continuation directly there when plan and implementation evidence remain current;
 changed sources or relevant dirty work reopen only affected work. Code review uses the active
-Codex or Claude native command. The issue owner may use bounded specialists with distinct file ownership and reviews
+runtime's review procedure (Codex, Claude Code, or Antigravity). The issue owner may use bounded specialists with distinct file ownership and reviews
 integration after meaningful changes. Missing tools, product decisions, persistent failures,
 and external waits produce an actionable `blocked` or `waiting` result for the coordinator.
 

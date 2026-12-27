@@ -86,7 +86,8 @@ repository-required checks and tests that demonstrate the correction; use `moon-
 a configured Moon workspace when available. Commit only the scoped repair paths through
 `git-gremlin:commit`, under the caller's existing authority, refresh any source-drift check,
 and review the repair commits as later commits. An unavailable or failed reviewer is a blocker;
-self-review and a custom reviewer agent do not substitute for the native result.
+self-review and ad-hoc custom reviewer agents do not substitute for the active runtime's
+declared review procedure.
 
 ## Continuation and blockers
 
