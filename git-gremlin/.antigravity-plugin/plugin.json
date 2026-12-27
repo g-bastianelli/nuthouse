@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "git-gremlin",
   "displayName": "Git Gremlin",
-  "version": "1.0.30",
+  "version": "1.0.31",
   "description": "Git gremlin — scoped commits, draft PRs, and full PR completion through native review, corrections, CI, and protected merge",
   "author": {
     "name": "g-bastianelli"

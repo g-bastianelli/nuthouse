@@ -51,17 +51,19 @@ mutating cleanup. Both `pr` and `finish-pr` use the active runtime's native revi
 review subagent (`define_subagent` + `invoke_subagent`) — and read their findings. Review is
 required before publication even without a spec or Linear issue.
 [`shared/native-review.md`](shared/native-review.md) owns the review target, blocking findings,
-and the stop rule; provider execution lives in [`shared/codex-review.md`](shared/codex-review.md),
+and when to continue or hand off; provider execution lives in
+[`shared/codex-review.md`](shared/codex-review.md),
 [`shared/claude-review.md`](shared/claude-review.md), and
-[`shared/antigravity-review.md`](shared/antigravity-review.md). An implementation handoff
-corrects blocking defects; a PR-only request reports defects without acquiring repair authority.
-Text-only PR drafting stops at the proposal. Later reviews cover only uncovered delivery commits
-before push; a proven clean base integration advances coverage without being called a reviewed
-head. `finish-pr` reuses current zero-delta pre-publication review evidence and checks GitHub
-directly through `gh`. A successful reviewer command is not a clean review. CI, outstanding
-change requests, unresolved threads, and branch protections retain their own gates. A queued PR
-returns `waiting`; an unavailable reviewer or unresolved product decision returns a specific
-blocker. Standalone commit, PR drafting, and review-only requests keep their original scope.
+[`shared/antigravity-review.md`](shared/antigravity-review.md). An implementation handoff keeps
+repairing verified, in-scope defects while a straightforward fix can make progress. A PR-only
+request reports defects and the required repair authority. Text-only PR drafting stops at the
+proposal. Later reviews cover only uncovered delivery commits before push. A proven clean base
+integration advances coverage without being called a reviewed head. `finish-pr` reuses current
+zero-delta pre-publication review evidence and checks GitHub directly through `gh`. A successful
+reviewer command is not a clean review. CI, outstanding change requests, unresolved threads, and
+branch protections retain their own gates. A queued PR returns `waiting`; an unavailable reviewer
+or unresolved product decision returns a specific blocker. Standalone commit, PR drafting, and
+review-only requests keep their original scope.
 
 For an automatic delivery caller, `scripts/wait-pr.mjs` observes one exact PR at a bounded
 interval, then reports a relevant change, expiration, or unavailable evidence. The worker owns

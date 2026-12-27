@@ -71,7 +71,7 @@ review blocker rather than falling back to self-review.
 
 Completion of the subagent turn does not mean a clean review. Adjudicate every reported finding
 and retain the result in the delivery context. Follow the shared native-review procedure's
-repair, target, and stop rules before another pass.
+repair, target, and continuation rules before another pass.
 
 References: [Antigravity CLI reference](https://antigravity.google/docs/cli/reference/),
 [Review changes (`/diff`)](https://antigravity.google/docs/review-changes/).
