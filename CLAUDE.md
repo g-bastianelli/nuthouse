@@ -238,7 +238,7 @@ Architecture Decision Records live in `_adr/`, numbered sequentially (`NNNN-keba
 
 - `_adr/0011-server-agnostic-linear-access.md` — no agent or skill names a Linear MCP server or
   tool: both vary by install. Linear agents inherit the session's server, and the shared
-  `read-only-agents.mjs` PreToolUse hook denies them every MCP call except Linear reads.
+  `read-only-agents.mjs` PreToolUse hook denies them MCP writes, other servers, and delegation.
 
 ---
 

@@ -6,6 +6,9 @@ effort: low
 maxTurns: 12
 color: purple
 disallowedTools:
+  - Read
+  - Glob
+  - Grep
   - Write
   - Edit
   - NotebookEdit
@@ -111,7 +114,8 @@ omit titles. Only requested `selected` issues include branch names and descripti
 ## Hard rules
 
 - Read-only: use only the connected Linear server's read tools. Discover their names and
-  schemas; both vary by install. Never mutate Linear or call Superset, GitHub, shell, or
+  schemas; both vary by install. When several Linear servers are connected, use the one the
+  caller names, otherwise the one that resolves the requested id. Never mutate Linear or call Superset, GitHub, shell, or
   filesystem tools.
 - Retrieval only: never calculate readiness, capacity, selection, or runtime action.
 - Copy blocker ids only from each issue's current `relations.blockedBy` response.

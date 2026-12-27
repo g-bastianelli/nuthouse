@@ -50,6 +50,16 @@ checks actual receipt; a local probe, command-terminal creation, or `queued` res
 does not establish cross-machine delivery. A failed route blocks automatic dispatch with
 an exact preparation or manual recovery action.
 
+### Linear write permissions
+
+Skills do not pre-approve Linear writes, because the server and tool names depend on your
+install. To run unattended outside bypass mode on Claude Code, allow the issue-update and
+comment tools of your own server in `permissions.allow`. With Paradev's Linear these are:
+
+```json
+{ "permissions": { "allow": ["mcp__linear__UpdateIssue", "mcp__linear__PostComment"] } }
+```
+
 ## Start a project
 
 Send a request like this in your Codex or Claude Code conversation:

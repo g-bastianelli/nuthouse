@@ -38,14 +38,16 @@ receive `agent_type` (https://code.claude.com/docs/en/hooks).
 - No agent or skill frontmatter names a Linear MCP server or tool. Agents inherit whatever
   Linear server the session has and discover its tools, as `provider-selection.md` says.
 - Those agents withhold built-in write, web, and delegation tools with `disallowedTools`.
-- A `PreToolUse` hook, `read-only-agents.mjs`, guards every MCP call made by the plugin's agents.
-  It fails closed: a call is denied unless the server name contains `linear` and the tool name
-  starts with a read verb.
-- The hook covers only `mcp__` tools. Built-ins such as `SubagentHandback`, which some
-  subagents need to return their report, must not depend on a list kept here, and other
-  sessions do not pay a Node process on each file read.
-- Skills no longer pre-approve Linear writes. A user who wants that adds a rule for their own
-  server, such as `mcp__linear__*`, to `permissions.allow`.
+- A `PreToolUse` hook, `read-only-agents.mjs`, guards the plugin's agents. A call it receives is
+  denied unless the server name contains `linear` and the tool name starts with a read verb. A
+  crash inside the script also blocks the call.
+- Its matcher covers every `mcp__` tool plus the built-ins that delegate, schedule, or publish.
+  It does not cover all built-ins: `SubagentHandback`, which some subagents need to return their
+  report, must not depend on a list kept here, and other sessions should not pay a Node process
+  on each file read.
+- One workflow uses one Linear server, chosen by the calling skill and named to its agents.
+- Skills no longer pre-approve Linear writes. The READMEs tell users which two write tools to
+  allow for their own server; a whole-server rule would also allow deletes and merges.
 
 The Codex generator derives **Needs** from `disallowedTools` and rejects a name it cannot
 classify.
@@ -58,6 +60,8 @@ classify.
   needs a change to the guard first.
 - `Bash` stays available to the `linear-devotee` agents and is limited to read-only use by
   their prompts, as before.
+- The guard needs `node` on the `PATH` and hooks enabled. Without either, Claude Code lets the
+  call through and the agent stays read-only by prompt.
 - The guard protects Claude Code only. Codex loads the hook, but its `PreToolUse` input does not
   name the calling agent (https://developers.openai.com/codex/hooks), so it never denies there.
   Antigravity does not load it. Agents on both stay read-only by prompt, as before.

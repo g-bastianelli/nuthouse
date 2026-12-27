@@ -23,7 +23,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "^mcp__",
+        "matcher": "^(mcp__.*|.*McpResource.*|.*Plugin|Artifact.*|Cron.*|EnterWorktree|PushNotification|RemoteTrigger|SendMessage|ShareOnboardingGuide|Skill|Workflow)$",
         "hooks": [
           {
             "type": "command",

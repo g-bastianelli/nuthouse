@@ -6,7 +6,7 @@ import path from "node:path";
 const PLUGIN_ROOT = path.resolve(import.meta.dir, "../..");
 
 // Frontmatter cannot allowlist Linear reads across installs, so a hook does (_adr/0011).
-test("read-only agents can read Linear but reach no other MCP tool", () => {
+test("read-only agents can read Linear but reach no writing or delegating tool", () => {
   const config = JSON.parse(fs.readFileSync(path.join(PLUGIN_ROOT, "hooks/hooks.json"), "utf8"));
   const [{ matcher, hooks }] = config.hooks.PreToolUse;
   const decide = (tool_name) => {
@@ -21,6 +21,11 @@ test("read-only agents can read Linear but reach no other MCP tool", () => {
   };
   for (const tool of ["Read", "SubagentHandback", "mcp__any_Linear__ListIssues"])
     expect([tool, decide(tool)]).toEqual([tool, "allow"]);
-  for (const tool of ["mcp__any_Linear__UpdateIssue", "mcp__github__merge_pull_request"])
+  for (const tool of [
+    "mcp__any_Linear__UpdateIssue",
+    "mcp__github__get_commit",
+    "Skill",
+    "CronCreate",
+  ])
     expect([tool, decide(tool)]).toEqual([tool, "deny"]);
 });

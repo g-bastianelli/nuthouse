@@ -24,7 +24,7 @@ test("lets a read-only agent read Linear whatever the server and tool naming", (
     expect([tool, denied(tool)]).toEqual([tool, false]);
 });
 
-test("denies a read-only agent every other MCP tool, including unknown verbs", () => {
+test("denies a read-only agent every other tool, including unknown verbs", () => {
   for (const tool of [
     "mcp__linear__UpdateIssue",
     "mcp__linear__MergePullRequest",
@@ -34,16 +34,22 @@ test("denies a read-only agent every other MCP tool, including unknown verbs", (
     "mcp__github__get_commit",
     "mcp__github__list_linear_issues",
     "mcp__linear",
+    "Skill",
   ])
     expect([tool, denied(tool)]).toEqual([tool, true]);
 });
 
 test("leaves the main session and other plugins' agents alone", () => {
-  for (const agent of [undefined, "Explore", "plugin-two:scout"]) {
+  for (const agent of [undefined, null, "Explore", "plugin-two:scout"]) {
     const run = spawnSync("node", [SCRIPT, "plugin"], {
       input: JSON.stringify({ tool_name: "mcp__linear__UpdateIssue", agent_type: agent }),
       encoding: "utf8",
     });
     expect([agent, run.status, run.stdout]).toEqual([agent, 0, ""]);
   }
+});
+
+test("blocks the call when the guard itself fails", () => {
+  const run = spawnSync("node", [SCRIPT, "plugin"], { input: "not json", encoding: "utf8" });
+  expect(run.status).toBe(2);
 });

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Source of truth: _shared/runtime/src/read-only-agents.mjs, copied by `bun run build:runtime`.
 //
-// PreToolUse guard on MCP calls: this plugin's agents may only read, and only from Linear.
+// PreToolUse guard: this plugin's agents may only read, and only from Linear.
 // Agent frontmatter cannot express that: `tools` takes an exact MCP tool name or a whole server,
 // and both the Linear server name and its tool names change between installs (_adr/0011).
-// Built-in tools are withheld by each agent's `disallowedTools`. Inert on Codex, whose
+// The hook matcher also routes the built-in tools that delegate, schedule, or publish here; each
+// agent's `disallowedTools` withholds the write, web, and shell ones. Inert on Codex, whose
 // PreToolUse input does not name the calling agent.
 import fs from "node:fs";
 
@@ -18,9 +19,15 @@ function isLinearRead(toolName) {
   return scheme === "mcp" && /linear/i.test(server.join("__")) && READ_VERBS.has(verb);
 }
 
-const { agent_type = "", tool_name = "" } = JSON.parse(fs.readFileSync(0, "utf8"));
+// Only exit code 2 blocks the call; any other failure would let it through.
+process.on("uncaughtException", (error) => {
+  process.stderr.write(`read-only guard failed: ${error.message}\n`);
+  process.exit(2);
+});
 
-if (agent_type.startsWith(`${process.argv[2]}:`) && !isLinearRead(tool_name)) {
+const { agent_type, tool_name = "" } = JSON.parse(fs.readFileSync(0, "utf8"));
+
+if (agent_type?.startsWith(`${process.argv[2]}:`) && !isLinearRead(tool_name)) {
   process.stdout.write(
     JSON.stringify({
       hookSpecificOutput: {
