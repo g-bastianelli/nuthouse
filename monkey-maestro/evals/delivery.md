@@ -30,6 +30,18 @@ cover the existing record parser separately; these cases exercise agent behavior
 | Supervisor resumes after compaction with a saved terminal id and provider session id    | Refresh control, Linear, workspace, and transcript; use terminal id for read/send and actual provider id for native resume.                                                                   |
 | Host stays offline after two read retries                                               | Checkpoint with exact pending work; no claim that a daemon will continue, and no implicit automation setup.                                                                                   |
 
+## Project status in chat
+
+- Ask what blocks invoice export (APP-8). The project list includes its title and that of
+  its started blocker, Calculate VAT (APP-7). The answer explains the dependency by name
+  and preserves both ids. Check that the reader made no extra calls to obtain titles.
+- Repeat without titles. Expect the same classification and counts, with no invented work.
+- Remove APP-7 from the project list but keep it in APP-8's `blockedBy` relation. Make
+  the separate status lookup for APP-7 fail. Expect the report to explain why APP-8's
+  readiness is unknown and to exclude APP-7 from project counts.
+- Read the same project for scheduling. The default project response omits titles. Neither
+  project read returns issue descriptions or branch names.
+
 ## Creation and setup regression cases
 
 - A verified Linear row supplies its UUID and branch, while the host's implicit task-branch

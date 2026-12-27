@@ -29,6 +29,8 @@ tools:
    it; fetch no additional issue just to obtain priority. A blocker
    may belong to another project or no project. Return its real project id without adding
    it to project membership; do not recursively expand its own blockers.
+   With `INCLUDE_TITLES: true`, also return nonempty issue and direct blocker titles
+   observed in those reads. Omit unavailable titles without extra calls or status changes.
 5. In `selected` mode, fetch exactly the requested issue identifiers with relations, derive
    their current direct blocker union, then fetch exactly those blockers. Return minimal
    scheduling facts for the whole bounded set plus title, branch name, and description only
@@ -49,6 +51,7 @@ tools:
 PROJECT_ID: <exact Linear project id; optional only for selected>
 MODE: control | members | project | selected | reservation
 INCLUDE_CONTROL: true | false (members only; default false)
+INCLUDE_TITLES: true | false (project only; default false)
 ISSUE_IDS: <sorted unique Linear identifiers for selected; exactly one for reservation>
 ```
 
@@ -74,7 +77,7 @@ Return strict JSON only:
       "dataState": "known",
       "teamId": "<requested issue's observed team id; selected/reservation only>",
       "statusId": "<requested issue's observed status id; selected/reservation only>",
-      "title": "<selected mode only>",
+      "title": "<issue title for a selected request or a project row with INCLUDE_TITLES>",
       "branchName": "<selected mode only>",
       "description": "<selected mode only>"
     }
@@ -91,15 +94,15 @@ nonrequested members. External blocker rows omit their own unfetched relations. 
 successful relation read proves no blockers; omitted or failed relations remain unknown,
 never empty. Retain successfully read member statuses even when relations are unavailable,
 and scope that unknown to the dependency decision. Its comments are empty unless requested.
-`control` returns no issues. Only `selected` has detailed fields; both `selected` and
+`control` returns no issues. Both `selected` and
 `reservation` have requested ids, with one known or unknown row for every requested issue
 and direct blocker. Include numeric `priority` only when observed (0 means no priority);
 omit it when unavailable. Missing requested `teamId`/`statusId` is explicit unknown, never
 inferred from a name. `projectId` is null only for an observed unassigned issue. Require requested
 issues to match `PROJECT_ID`, deriving it from the single requested issue when omitted.
 Blocker rows may have a different project id or null;
-never treat them as members. Sort all identifier lists and rows. `project` and `members`
-return no title, branch, or description fields.
+never treat them as members. Sort all identifier lists and rows. `members` and `reservation`
+omit titles. Only requested `selected` issues include branch names and descriptions.
 
 ## Hard rules
 

@@ -30,7 +30,8 @@ Read `../../persona.md`; it is canonical for this skill's user-facing output, an
    findings, and verdict together; preserve the actual report. Request one correction
    if it is incomplete or contradictory. If that fails, report the unresolved discrepancy
    with its evidence and keep readiness blocked.
-4. Lead with behavioral blockers, affected criteria, and decisions needed. Link the
+4. Describe the affected behavior and cite the relevant criteria. If two rules
+   conflict, name both outcomes and the decision needed. Link the
    complete report or include it if short. Distinguish an implementation blocker from
    a transport/metadata repair and from an optional improvement. Report
    `ready for ratification | blocked`; audit readiness never changes spec status.

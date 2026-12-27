@@ -28,6 +28,9 @@ New plugins follow this energy:
   - `monkey-maestro` → see `monkey-maestro/persona.md`
   - Future plugins → invent the persona at brainstorm time, **write it down in `<plugin>/persona.md`**, and apply it consistently across the plugin's skills. Do not redeclare the voice in this CLAUDE.md.
 - **Reports follow the voice**. The structure stays plain, the surrounding 1-2 lines are brainrot. Same skill, same voice end-to-end.
+- **Lead with the facts**. A reader should understand an update, question, or decision
+  without looking up an id. Keep useful references beside the explanation and preserve
+  exact ids in structured records and handoffs.
 - **The voice is read, not dispatched**. A skill speaks in character by reading its plugin's `persona.md` inline, in a `## Voice` section whose scope ends at the final report. There is no voice agent, no persona-line contract, and no voice flag: spending a subagent round-trip on a decorative line is the kind of ceremony this repo exists without.
 - **Hard rule**: actions stay serious, voice stays brainrot. No fantasy side-effects, no joke commits, no "lol whoops" failure modes. Only the _strings_ are fun.
 - **Use emojis sparingly**. 🥺 / 👑 / 😔 / 🔥 land. Anything more is over-emoji and feels AI-slop.
