@@ -22,7 +22,7 @@
         "source": "git-subdir",
         "url": "https://github.com/g-bastianelli/nuthouse",
         "path": "linear-devotee",
-        "sha": "afc0529cef180045a68360847c7c7344cf749fc7"
+        "sha": "cbf7f017c570afae82525091eba4a5b0019be378"
       },
       "category": "productivity"
     },
@@ -32,7 +32,7 @@
         "source": "git-subdir",
         "url": "https://github.com/g-bastianelli/nuthouse",
         "path": "acid-prophet",
-        "sha": "afc0529cef180045a68360847c7c7344cf749fc7"
+        "sha": "cbf7f017c570afae82525091eba4a5b0019be378"
       },
       "category": "productivity"
     },
@@ -42,7 +42,7 @@
         "source": "git-subdir",
         "url": "https://github.com/g-bastianelli/nuthouse",
         "path": "git-gremlin",
-        "sha": "afc0529cef180045a68360847c7c7344cf749fc7"
+        "sha": "556060f3e5c875a6ffccd8c2e7c5cf520a68a7a8"
       },
       "category": "productivity"
     },
@@ -52,7 +52,7 @@
         "source": "git-subdir",
         "url": "https://github.com/g-bastianelli/nuthouse",
         "path": "lore-hound",
-        "sha": "afc0529cef180045a68360847c7c7344cf749fc7"
+        "sha": "712db3e137aa6e2797a22dd2f6215461bfbb7146"
       },
       "category": "productivity"
     },
@@ -62,7 +62,7 @@
         "source": "git-subdir",
         "url": "https://github.com/g-bastianelli/nuthouse",
         "path": "stack-golem",
-        "sha": "afc0529cef180045a68360847c7c7344cf749fc7"
+        "sha": "712db3e137aa6e2797a22dd2f6215461bfbb7146"
       },
       "category": "productivity"
     },
@@ -82,7 +82,7 @@
         "source": "git-subdir",
         "url": "https://github.com/g-bastianelli/nuthouse",
         "path": "monkey-maestro",
-        "sha": "afc0529cef180045a68360847c7c7344cf749fc7"
+        "sha": "cbf7f017c570afae82525091eba4a5b0019be378"
       },
       "category": "productivity"
     }
